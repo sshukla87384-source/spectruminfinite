@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Insights</nav>
+    <div class="sec-tag"><b>/01</b> Insights</div>
+    <h1>Written for people who have to ship the work.</h1>
+    <p class="lede">Production and performance writing with the specifics left in. No listicles about the future of marketing.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="post-grid big rv">
+      <% posts.forEach(function (p) { %>
+        <a class="post-card" href="/insights/<%= p.slug %>">
+          <span class="post-cat"><%= p.category %> · <%= p.readingTime %> min read</span>
+          <h3><%= p.title %></h3>
+          <p><%= p.excerpt %></p>
+          <span class="svc-go">Read &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

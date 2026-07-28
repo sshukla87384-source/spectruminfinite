@@ -1,0 +1,37 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<header class="page-head">
+  <div>
+    <h1>Pipeline</h1>
+    <p class="muted">Drag a card to change its stage. $<%= m.pipelineValue.toLocaleString('en-US') %> open · $<%= m.wonValue.toLocaleString('en-US') %> won · <%= m.winRate %>% win rate</p>
+  </div>
+</header>
+
+<div class="board" data-csrf="<%= csrfToken %>">
+  <% columns.forEach(function (c) { %>
+    <section class="col" data-status="<%= c.key %>">
+      <header class="col-head">
+        <b class="s-<%= c.key %>"><%= c.key %></b>
+        <span class="mono"><%= c.leads.length %> · $<%= c.total.toLocaleString('en-US') %></span>
+      </header>
+      <div class="col-body">
+        <% c.leads.forEach(function (l) { %>
+          <article class="card" draggable="true" data-id="<%= l.id %>">
+            <a href="/crm/leads/<%= l.id %>"><b><%= l.name %></b></a>
+            <span class="card-sub"><%= l.company || l.email %></span>
+            <span class="card-meta">
+              <%= l.service || 'General' %>
+              <% if (l.value) { %> · $<%= l.value.toLocaleString('en-US') %><% } %>
+            </span>
+            <span class="card-owner mono"><%= l.owner_name || 'Unassigned' %></span>
+          </article>
+        <% }); %>
+        <% if (!c.leads.length) { %><p class="col-empty">Empty</p><% } %>
+      </div>
+    </section>
+  <% }); %>
+</div>
+
+<%- include('shell-bot') %>

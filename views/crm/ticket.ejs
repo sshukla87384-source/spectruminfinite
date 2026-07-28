@@ -1,0 +1,88 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<nav class="back"><a href="/crm/tickets">&larr; All tickets</a></nav>
+
+<header class="page-head">
+  <div>
+    <h1><span class="mono ref"><%= t.ref %></span> <%= t.title %></h1>
+    <p class="muted"><%= t.job_type %><% if (lead) { %> · for <a href="/crm/leads/<%= lead.id %>"><%= lead.name %></a><% } %></p>
+  </div>
+  <div class="head-pills">
+    <span class="pill big t-<%= t.status %>"><%= t.status.replace('_',' ') %></span>
+    <span class="pill big p-<%= t.priority %>"><%= t.priority %></span>
+  </div>
+</header>
+
+<div class="cols">
+  <div>
+    <section class="panel pad">
+      <h2>Brief</h2>
+      <p class="quote"><%= t.description || 'No description was recorded.' %></p>
+      <dl class="kv">
+        <div><dt>Created</dt><dd><%= t.created_at %></dd></div>
+        <div><dt>Updated</dt><dd><%= t.updated_at %></dd></div>
+        <div><dt>Due</dt><dd><%= t.due_at ? t.due_at.slice(0,10) : 'Not scheduled' %></dd></div>
+        <% if (t.attachment) { %><div><dt>Reference</dt><dd class="mono sm"><%= t.attachment %></dd></div><% } %>
+      </dl>
+    </section>
+
+    <section class="panel pad">
+      <div class="panel-head"><h2>Notes</h2></div>
+      <form method="post" action="/crm/tickets/<%= t.id %>/notes" class="note-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <textarea name="body" rows="3" placeholder="Progress, blockers, what the client confirmed…" required></textarea>
+        <button class="btn btn-navy" type="submit">Add note</button>
+      </form>
+      <ul class="notes">
+        <% if (!notes.length) { %><li class="empty">No notes yet.</li><% } %>
+        <% notes.forEach(function (n) { %>
+          <li><p><%= n.body %></p><span class="mono muted"><%= n.user_name || 'system' %> · <%= n.created_at %></span></li>
+        <% }); %>
+      </ul>
+    </section>
+  </div>
+
+  <div>
+    <section class="panel pad">
+      <h2>Update</h2>
+      <form method="post" action="/crm/tickets/<%= t.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <% TICKET_STATUSES.forEach(function (s) { %>
+            <option value="<%= s %>" <%= t.status === s ? 'selected' : '' %>><%= s.replace('_',' ') %></option>
+          <% }); %>
+        </select>
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+          <% PRIORITIES.forEach(function (p) { %>
+            <option value="<%= p %>" <%= t.priority === p ? 'selected' : '' %>><%= p %></option>
+          <% }); %>
+        </select>
+        <label for="owner_id">Owner</label>
+        <select id="owner_id" name="owner_id">
+          <option value="">Unassigned</option>
+          <% staff.forEach(function (u) { %>
+            <option value="<%= u.id %>" <%= t.owner_id === u.id ? 'selected' : '' %>><%= u.name %> (<%= u.role %>)</option>
+          <% }); %>
+        </select>
+        <label for="due_at">Due</label>
+        <input id="due_at" name="due_at" type="date" value="<%= t.due_at ? t.due_at.slice(0,10) : '' %>">
+        <button class="btn btn-navy" type="submit">Save</button>
+      </form>
+    </section>
+
+    <section class="panel pad">
+      <h2>Workflow</h2>
+      <ol class="flow">
+        <% TICKET_STATUSES.forEach(function (s) { %>
+          <li class="<%= TICKET_STATUSES.indexOf(t.status) >= TICKET_STATUSES.indexOf(s) ? 'done' : '' %>"><%= s.replace('_',' ') %></li>
+        <% }); %>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<%- include('shell-bot') %>

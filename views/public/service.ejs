@@ -1,0 +1,144 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+
+<main id="main" style="--acc:<%= s.accent %>">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/services">Services</a> <span>/</span> <%= s.nav %>
+    </nav>
+    <div class="sec-tag"><b>/01</b> <%= s.eyebrow %></div>
+    <h1><%= s.h1 %></h1>
+    <p class="lede"><%= s.lede %></p>
+    <div class="ctas">
+      <a class="btn btn-red" href="#start">Get a price &rarr;</a>
+      <a class="btn btn-ghost" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<section class="section pain">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> The problem</div>
+    <h2 class="rv"><%= s.problem.heading %></h2>
+    <div class="pain-grid rv">
+      <% s.problem.items.forEach(function (p, i) { %>
+        <div class="pain-card">
+          <span class="pain-n">0<%= i + 1 %></span>
+          <h3><%= p[0] %></h3>
+          <p><%= p[1] %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section deliver">
+  <div class="wrap">
+    <div class="sec-tag"><b>/03</b> Scope</div>
+    <h2 class="rv"><%= s.deliverables.heading %></h2>
+    <div class="del-grid rv">
+      <% s.deliverables.groups.forEach(function (g) { %>
+        <div class="del-card">
+          <h3><%= g.title %></h3>
+          <ul>
+            <% g.items.forEach(function (it) { %><li><%= it %></li><% }); %>
+          </ul>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section how">
+  <div class="wrap">
+    <div class="sec-tag"><b>/04</b> Process</div>
+    <h2 class="rv"><%= s.how.heading %></h2>
+    <ol class="how-list rv">
+      <% s.how.steps.forEach(function (st, i) { %>
+        <li>
+          <span class="how-n"><%= String(i + 1).padStart(2, '0') %></span>
+          <div><h3><%= st[0] %></h3><p><%= st[1] %></p></div>
+        </li>
+      <% }); %>
+    </ol>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-tag"><b>/05</b> Pricing</div>
+    <h2 class="rv"><%= s.pricing.heading %></h2>
+    <p class="lede rv"><%= s.pricing.note %></p>
+    <div class="price-grid rv cols-<%= s.pricing.tiers.length %>">
+      <% s.pricing.tiers.forEach(function (t) { %>
+        <div class="price-card<%= t.highlight ? ' feat' : '' %>">
+          <% if (t.highlight) { %><span class="price-flag">Most chosen</span><% } %>
+          <h3><%= t.name %></h3>
+          <% if (t.price) { %>
+            <p class="price"><span class="price-unit"><%= s.pricing.unit %></span><b><%= t.price %></b></p>
+          <% } %>
+          <dl>
+            <% t.items.forEach(function (row) { %>
+              <div><dt><%= row[0] %></dt><dd><%= row[1] %></dd></div>
+            <% }); %>
+          </dl>
+          <a class="btn btn-line" href="#start">Enquire</a>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap">
+    <div class="sec-tag"><b>/06</b> Questions</div>
+    <h2 class="rv">Straight answers</h2>
+    <div class="fq-list rv">
+      <% s.faqs.forEach(function (f, i) { %>
+        <details class="fq"<%= i === 0 ? ' open' : '' %>>
+          <summary><span class="qn">Q.0<%= i + 1 %></span><%= f[0] %></summary>
+          <div class="a"><%= f[1] %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="wrap">
+    <div class="ribbon">
+      <span class="lbl">Also relevant:</span>
+      <% related.forEach(function (x) { %><a href="/services/<%= x.slug %>"><%= x.nav %></a><% }); %>
+    </div>
+    <div class="ribbon" style="margin-top:12px">
+      <span class="lbl">Built for:</span>
+      <% industries.forEach(function (i) { %><a href="/industries/<%= i.slug %>"><%= i.nav %></a><% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+
+</main>
+
+<script type="application/ld+json">
+<%- JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Service', name: s.title, description: s.metaDesc,
+      provider: { '@type': 'Organization', name: brand.name, telephone: brand.phoneUS, email: brand.email },
+      areaServed: ['United States', 'United Arab Emirates', 'India'] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: '/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: '/services' },
+      { '@type': 'ListItem', position: 3, name: s.nav, item: '/services/' + s.slug } ] },
+    { '@type': 'FAQPage', mainEntity: s.faqs.map(f => ({
+        '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1] } })) }
+  ]
+}) %>
+</script>
+
+<%- include('../partials/footer') %>

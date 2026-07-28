@@ -1,0 +1,90 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<header class="page-head">
+  <div><h1>Job tickets</h1><p class="muted"><%= tickets.length %> shown</p></div>
+</header>
+
+<form class="filters" method="get" action="/crm/tickets">
+  <input type="search" name="search" placeholder="Search title, ref, description…" value="<%= filters.search %>">
+  <select name="status">
+    <option value="">Any status</option>
+    <% TICKET_STATUSES.forEach(function (s) { %>
+      <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s.replace('_',' ') %></option>
+    <% }); %>
+  </select>
+  <select name="owner">
+    <option value="">Any owner</option>
+    <% staff.forEach(function (u) { %>
+      <option value="<%= u.id %>" <%= String(filters.owner) === String(u.id) ? 'selected' : '' %>><%= u.name %></option>
+    <% }); %>
+  </select>
+  <button class="btn btn-navy" type="submit">Filter</button>
+  <a class="btn btn-line" href="/crm/tickets?mine=1">Only mine</a>
+  <a class="btn btn-line" href="/crm/tickets">Reset</a>
+</form>
+
+<section class="panel">
+  <table class="tbl">
+    <thead><tr><th>Ref</th><th>Job</th><th>Type</th><th>Status</th><th>Priority</th><th>Owner</th><th>Due</th></tr></thead>
+    <tbody>
+      <% if (!tickets.length) { %><tr><td colspan="7" class="empty">No tickets match that filter.</td></tr><% } %>
+      <% tickets.forEach(function (t) { %>
+        <% var overdue = t.status !== 'delivered' && t.due_at && t.due_at < new Date().toISOString().slice(0,19).replace('T',' '); %>
+        <tr>
+          <td class="mono sm"><a href="/crm/tickets/<%= t.id %>"><%= t.ref %></a></td>
+          <td class="sm"><b><%= t.title %></b><% if (t.lead_name) { %><br><span class="muted sm"><%= t.lead_name %></span><% } %></td>
+          <td class="sm muted"><%= t.job_type %></td>
+          <td><span class="pill t-<%= t.status %>"><%= t.status.replace('_',' ') %></span></td>
+          <td><span class="pill p-<%= t.priority %>"><%= t.priority %></span></td>
+          <td class="sm muted"><%= t.owner_name || 'Unassigned' %></td>
+          <td class="sm <%= overdue ? 'overdue' : 'muted' %>"><%= t.due_at ? t.due_at.slice(0,10) : '—' %><%= overdue ? ' · late' : '' %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<% if (can.tickets === 'write') { %>
+<section class="panel pad" id="new">
+  <h2>New job ticket</h2>
+  <form method="post" action="/crm/tickets" class="grid2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div>
+      <label for="n-title">Title</label>
+      <input id="n-title" name="title" type="text" required placeholder="e.g. Trade show panels - bleed setup">
+      <label for="n-type">Job type</label>
+      <select id="n-type" name="job_type">
+        <% JOB_TYPES.forEach(function (j) { %><option value="<%= j %>"><%= j %></option><% }); %>
+      </select>
+      <label for="n-attach">Reference or file link <span class="muted">optional</span></label>
+      <input id="n-attach" name="attachment" type="text" placeholder="Shared folder URL or file name">
+    </div>
+    <div>
+      <label for="n-desc">Description</label>
+      <textarea id="n-desc" name="description" rows="4" placeholder="Spec, decoration method, dimensions, anything the designer needs."></textarea>
+      <div class="grid2 tight">
+        <div>
+          <label for="n-pri">Priority</label>
+          <select id="n-pri" name="priority">
+            <% PRIORITIES.forEach(function (p) { %><option value="<%= p %>" <%= p === 'normal' ? 'selected' : '' %>><%= p %></option><% }); %>
+          </select>
+        </div>
+        <div>
+          <label for="n-due">Due</label>
+          <input id="n-due" name="due_at" type="date">
+        </div>
+      </div>
+      <label for="n-owner">Assign to</label>
+      <select id="n-owner" name="owner_id">
+        <option value="">Unassigned</option>
+        <% staff.forEach(function (u) { %><option value="<%= u.id %>"><%= u.name %> (<%= u.role %>)</option><% }); %>
+      </select>
+      <button class="btn btn-red" type="submit">Create ticket</button>
+    </div>
+  </form>
+</section>
+<% } %>
+
+<%- include('shell-bot') %>

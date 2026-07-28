@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Industries</nav>
+    <div class="sec-tag"><b>/01</b> Industries</div>
+    <h1>We have already learned your production process.</h1>
+    <p class="lede">Sixteen years in the same handful of industries. You will not spend the first fortnight explaining what an imprint area is, why a supplier rejected a file, or what happens if artwork misses a press slot.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="ind-grid big rv">
+      <% industries.forEach(function (i) { %>
+        <a class="ind-tile" href="/industries/<%= i.slug %>" style="--acc:<%= i.accent %>">
+          <b><%= i.nav %></b>
+          <p><%= i.lede %></p>
+          <span class="svc-go">See how we help &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

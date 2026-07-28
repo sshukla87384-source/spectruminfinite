@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Services</nav>
+    <div class="sec-tag"><b>/01</b> Services</div>
+    <h1>Nine services, grouped by the bottleneck they clear.</h1>
+    <p class="lede">Pick the thing that is slowing you down rather than the thing with the nicest name. If you are not sure which one you need, say so on the form and we will tell you.</p>
+  </div>
+</section>
+
+<% pillars.forEach(function (p, pi) { %>
+  <section class="section<%= pi % 2 ? ' alt' : '' %>" style="--acc:<%= p.accent %>">
+    <div class="wrap">
+      <div class="sec-tag"><b>/0<%= pi + 2 %></b> <%= p.label %></div>
+      <h2 class="rv"><%= p.promise %></h2>
+      <p class="lede rv"><%= p.body %></p>
+      <div class="svc-grid rv">
+        <% services.filter(s => s.pillar === p.key).forEach(function (s) { %>
+          <a class="svc-card" href="/services/<%= s.slug %>" style="--acc:<%= s.accent %>">
+            <span class="svc-eyebrow"><%= s.eyebrow %></span>
+            <h3><%= s.nav %></h3>
+            <p><%= s.lede.split('.')[0] %>.</p>
+            <span class="svc-go">Read more &rarr;</span>
+          </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+<% }); %>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

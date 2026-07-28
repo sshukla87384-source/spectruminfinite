@@ -1,0 +1,51 @@
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <img src="/static/img/spectrum-logo.png" alt="<%= brand.name %>" height="38">
+        <p class="ft-tag"><%= brand.tagline %></p>
+        <p class="ft-meta">
+          <a href="mailto:<%= brand.email %>"><%= brand.email %></a><br>
+          <a href="<%= brand.phoneUSHref %>"><%= brand.phoneUS %></a> ·
+          <a href="<%= brand.phoneINHref %>"><%= brand.phoneIN %></a>
+        </p>
+      </div>
+      <div class="ft-col">
+        <h3>Services</h3>
+        <% nav.find(n => n.label === 'Services').children.forEach(function (c) { %>
+          <a href="<%= c.href %>"><%= c.label %></a>
+        <% }); %>
+      </div>
+      <div class="ft-col">
+        <h3>Industries</h3>
+        <a href="/industries/promotional-products">Promo distributors</a>
+        <a href="/industries/custom-apparel">Custom apparel</a>
+        <a href="/industries/print-and-packaging">Print &amp; packaging</a>
+        <a href="/industries/ecommerce">E-commerce</a>
+        <a href="/industries/healthcare">Healthcare</a>
+        <a href="/industries/agencies">Agencies (white label)</a>
+      </div>
+      <div class="ft-col">
+        <h3>Company</h3>
+        <a href="/about">About</a>
+        <a href="/work">Work</a>
+        <a href="/insights">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="/crm">Team sign in</a>
+      </div>
+      <div class="ft-col ft-offices">
+        <h3>Offices</h3>
+        <% brand.offices.forEach(function (o) { %>
+          <p><b><%= o.label %></b><br><%- o.lines.map(l => l.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('<br>') %></p>
+        <% }); %>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span class="mono">&copy; <%= year %> <%= brand.name %> · <%= brand.regions %></span>
+      <span class="mono"><%= brand.years %> years · <%= brand.projects %> projects delivered</span>
+    </div>
+  </div>
+</footer>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>

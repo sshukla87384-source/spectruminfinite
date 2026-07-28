@@ -1,0 +1,27 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+  <div class="wrap nav">
+    <a class="logo" href="/">
+      <img src="/static/img/spectrum-logo.png" alt="<%= brand.name %>" height="34">
+      <span class="est">EST. <%= brand.years %> YRS</span>
+    </a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="navlist" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navlist">
+      <% nav.forEach(function (item) { %>
+        <li class="<%= item.children ? 'has-sub' : '' %>">
+          <a href="<%= item.href %>" class="<%= path === item.href || path.startsWith(item.href + '/') ? 'here' : '' %>"><%= item.label %></a>
+          <% if (item.children) { %>
+            <div class="sub">
+              <% item.children.forEach(function (c) { %>
+                <a href="<%= c.href %>"><%= c.label %></a>
+              <% }); %>
+            </div>
+          <% } %>
+        </li>
+      <% }); %>
+      <li><a class="cta" href="/contact#start">Start a project</a></li>
+    </ul>
+  </div>
+</header>

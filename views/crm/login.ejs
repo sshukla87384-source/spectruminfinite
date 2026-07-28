@@ -1,0 +1,19 @@
+<%- include('shell-head') %>
+<body class="login-body">
+  <div class="login-card">
+    <img src="/static/img/spectrum-logo.png" alt="Spectrum Infinite" height="34">
+    <h1>Team sign in</h1>
+    <p class="muted">Internal CRM. Leads, job tickets and pipeline.</p>
+    <% if (error) { %><div class="flash flash-err"><%= error %></div><% } %>
+    <form method="post" action="/crm/login">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="username" value="<%= email %>" autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password">
+      <button class="btn btn-navy" type="submit">Sign in</button>
+    </form>
+    <p class="login-foot"><a href="/">&larr; Back to the website</a></p>
+  </div>
+</body>
+</html>

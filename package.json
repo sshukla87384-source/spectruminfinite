@@ -1,0 +1,26 @@
+{
+  "name": "spectrum-infinite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spectrum Infinite website and internal CRM. Express + EJS + SQLite, no build step.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/smoke.js && node tests/html-validate.js",
+    "test:app": "node tests/smoke.js",
+    "test:html": "node tests/html-validate.js",
+    "reset": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true});console.log('Database removed. It will be recreated and reseeded on next start.')\""
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0"
+  }
+}

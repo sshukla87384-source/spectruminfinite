@@ -1,0 +1,17 @@
+<%- include('partials/head') %>
+<body>
+<%- include('partials/header') %>
+<main id="main">
+  <section class="ip-hero">
+    <div class="wrap">
+      <div class="sec-tag"><b>/</b> Error <%= code %></div>
+      <h1><%= title %></h1>
+      <p class="lede"><%= message %></p>
+      <div class="ctas">
+        <a class="btn btn-red" href="/">Back to the homepage &rarr;</a>
+        <a class="btn btn-ghost" href="/contact">Contact us</a>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

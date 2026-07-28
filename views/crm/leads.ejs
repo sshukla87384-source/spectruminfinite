@@ -1,0 +1,49 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<header class="page-head">
+  <div><h1>Leads</h1><p class="muted"><%= leads.length %> shown</p></div>
+</header>
+
+<form class="filters" method="get" action="/crm/leads">
+  <input type="search" name="search" placeholder="Search name, company, message…" value="<%= filters.search %>">
+  <select name="status">
+    <option value="">Any status</option>
+    <% LEAD_STATUSES.forEach(function (s) { %>
+      <option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option>
+    <% }); %>
+  </select>
+  <select name="owner">
+    <option value="">Any owner</option>
+    <% staff.forEach(function (u) { %>
+      <option value="<%= u.id %>" <%= String(filters.owner) === String(u.id) ? 'selected' : '' %>><%= u.name %></option>
+    <% }); %>
+  </select>
+  <button class="btn btn-navy" type="submit">Filter</button>
+  <a class="btn btn-line" href="/crm/leads">Reset</a>
+</form>
+
+<section class="panel">
+  <table class="tbl">
+    <thead><tr><th>Name</th><th>Service</th><th>Source</th><th>Status</th><% if (can.seeValue) { %><th>Value</th><% } %><th>Owner</th><th>Received</th></tr></thead>
+    <tbody>
+      <% if (!leads.length) { %>
+        <tr><td colspan="7" class="empty">No leads match that filter.</td></tr>
+      <% } %>
+      <% leads.forEach(function (l) { %>
+        <tr>
+          <td><a href="/crm/leads/<%= l.id %>"><b><%= l.name %></b></a><br><span class="muted sm"><%= l.company || '' %><%= l.company ? ' · ' : '' %><%= l.email %></span></td>
+          <td class="sm"><%= l.service || '—' %></td>
+          <td class="sm muted mono"><%= l.source_page || '—' %></td>
+          <td><span class="pill s-<%= l.status %>"><%= l.status %></span></td>
+          <% if (can.seeValue) { %><td class="sm"><%= l.value ? '$' + l.value.toLocaleString('en-US') : '—' %></td><% } %>
+          <td class="sm muted"><%= l.owner_name || 'Unassigned' %></td>
+          <td class="sm muted"><%= l.created_at.slice(0,10) %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('shell-bot') %>

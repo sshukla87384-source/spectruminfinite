@@ -1,0 +1,130 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<nav class="back"><a href="/crm/leads">&larr; All leads</a></nav>
+
+<header class="page-head">
+  <div>
+    <h1><%= lead.name %></h1>
+    <p class="muted">
+      <%= lead.company ? lead.company + ' · ' : '' %>
+      <a href="mailto:<%= lead.email %>"><%= lead.email %></a>
+      <%= lead.phone ? ' · ' + lead.phone : '' %>
+    </p>
+  </div>
+  <span class="pill big s-<%= lead.status %>"><%= lead.status %></span>
+</header>
+
+<div class="cols">
+  <div>
+    <section class="panel pad">
+      <h2>Enquiry</h2>
+      <dl class="kv">
+        <div><dt>Service</dt><dd><%= lead.service || '—' %></dd></div>
+        <div><dt>Source page</dt><dd class="mono sm"><%= lead.source_page || '—' %></dd></div>
+        <div><dt>Received</dt><dd><%= lead.created_at %></dd></div>
+        <div><dt>Last update</dt><dd><%= lead.updated_at %></dd></div>
+      </dl>
+      <h3 class="sub-h">Message</h3>
+      <p class="quote"><%= lead.message %></p>
+    </section>
+
+    <section class="panel pad">
+      <div class="panel-head"><h2>Notes</h2></div>
+      <form method="post" action="/crm/leads/<%= lead.id %>/notes" class="note-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <textarea name="body" rows="3" placeholder="What happened on the call?" required></textarea>
+        <button class="btn btn-navy" type="submit">Add note</button>
+      </form>
+      <ul class="notes">
+        <% if (!notes.length) { %><li class="empty">No notes yet.</li><% } %>
+        <% notes.forEach(function (n) { %>
+          <li><p><%= n.body %></p><span class="mono muted"><%= n.user_name || 'system' %> · <%= n.created_at %></span></li>
+        <% }); %>
+      </ul>
+    </section>
+  </div>
+
+  <div>
+    <% if (can.leads === 'write') { %>
+      <section class="panel pad">
+        <h2>Update</h2>
+        <form method="post" action="/crm/leads/<%= lead.id %>">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <% LEAD_STATUSES.forEach(function (s) { %>
+              <option value="<%= s %>" <%= lead.status === s ? 'selected' : '' %>><%= s %></option>
+            <% }); %>
+          </select>
+          <label for="owner_id">Owner</label>
+          <select id="owner_id" name="owner_id">
+            <option value="">Unassigned</option>
+            <% staff.forEach(function (u) { %>
+              <option value="<%= u.id %>" <%= lead.owner_id === u.id ? 'selected' : '' %>><%= u.name %> (<%= u.role %>)</option>
+            <% }); %>
+          </select>
+          <% if (can.seeValue) { %>
+            <label for="value">Deal value (USD)</label>
+            <input id="value" name="value" type="number" min="0" step="1" value="<%= lead.value %>">
+          <% } %>
+          <button class="btn btn-navy" type="submit">Save</button>
+        </form>
+      </section>
+    <% } else { %>
+      <section class="panel pad">
+        <h2>Update</h2>
+        <p class="muted sm">Your role (<%= user.role %>) has read-only access to leads. Ask an admin or sales user to change status or ownership.</p>
+      </section>
+    <% } %>
+
+    <% if (can.tickets === 'write') { %>
+      <section class="panel pad">
+        <h2>Create a job ticket</h2>
+        <form method="post" action="/crm/leads/<%= lead.id %>/tickets">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label for="t-title">Title</label>
+          <input id="t-title" name="title" type="text" required placeholder="e.g. Vector redraw batch">
+          <label for="t-type">Job type</label>
+          <select id="t-type" name="job_type">
+            <% JOB_TYPES.forEach(function (j) { %><option value="<%= j %>"><%= j %></option><% }); %>
+          </select>
+          <label for="t-pri">Priority</label>
+          <select id="t-pri" name="priority">
+            <% PRIORITIES.forEach(function (p) { %><option value="<%= p %>" <%= p === 'normal' ? 'selected' : '' %>><%= p %></option><% }); %>
+          </select>
+          <label for="t-owner">Assign to</label>
+          <select id="t-owner" name="owner_id">
+            <option value="">Unassigned</option>
+            <% staff.forEach(function (u) { %><option value="<%= u.id %>"><%= u.name %></option><% }); %>
+          </select>
+          <label for="t-due">Due</label>
+          <input id="t-due" name="due_at" type="date">
+          <button class="btn btn-red" type="submit">Create ticket</button>
+        </form>
+      </section>
+    <% } %>
+
+    <section class="panel pad">
+      <div class="panel-head"><h2>Tickets</h2></div>
+      <ul class="mini">
+        <% if (!tickets.length) { %><li class="empty">None linked.</li><% } %>
+        <% tickets.forEach(function (t) { %>
+          <li><a href="/crm/tickets/<%= t.id %>"><span class="mono"><%= t.ref %></span> <%= t.title %></a>
+            <span class="pill t-<%= t.status %>"><%= t.status.replace('_',' ') %></span></li>
+        <% }); %>
+      </ul>
+    </section>
+
+    <% if (can.deleteLeads) { %>
+      <form method="post" action="/crm/leads/<%= lead.id %>/delete" class="danger"
+            onsubmit="return confirm('Delete this lead permanently?')">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="linkbtn danger-btn" type="submit">Delete this lead</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<%- include('shell-bot') %>

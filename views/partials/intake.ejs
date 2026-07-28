@@ -1,0 +1,71 @@
+<section class="intake" id="start">
+  <div class="wrap intake-grid">
+    <div class="rv">
+      <div class="sec-tag"><b>/</b> Start here</div>
+      <h2>Tell us what is stuck.</h2>
+      <p class="sub">Send the job and the deadline. You get a price and a turnaround, not a discovery call about your goals.</p>
+      <p class="phone">
+        Prefer to talk? <a href="<%= brand.phoneUSHref %>"><%= brand.phoneUS %></a>
+        or <a href="<%= brand.phoneINHref %>"><%= brand.phoneIN %></a><br>
+        <a href="mailto:<%= brand.email %>"><%= brand.email %></a> · replies within one business day.
+      </p>
+      <ul class="intake-points">
+        <li>No commitment and no pitch deck.</li>
+        <li>Artwork jobs priced from a published rate card.</li>
+        <li>White-label available on everything.</li>
+      </ul>
+    </div>
+
+    <form class="iticket rv" method="post" action="/contact#start" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="source_page" value="<%= path %>">
+      <div class="it-head"><b>New enquiry</b><span>Takes a minute</span></div>
+
+      <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+        <div class="form-errors" role="alert">
+          <% errors.forEach(function (e) { %><p><%= e %></p><% }); %>
+        </div>
+      <% } %>
+
+      <label for="f-name">Your name</label>
+      <input id="f-name" name="name" type="text" required autocomplete="name"
+             value="<%= (typeof values !== 'undefined' && values.name) || '' %>">
+
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" required autocomplete="email"
+             value="<%= (typeof values !== 'undefined' && values.email) || '' %>">
+
+      <div class="it-row">
+        <div>
+          <label for="f-phone">Phone <span class="opt">optional</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel"
+                 value="<%= (typeof values !== 'undefined' && values.phone) || '' %>">
+        </div>
+        <div>
+          <label for="f-company">Company <span class="opt">optional</span></label>
+          <input id="f-company" name="company" type="text" autocomplete="organization"
+                 value="<%= (typeof values !== 'undefined' && values.company) || '' %>">
+        </div>
+      </div>
+
+      <label for="f-service">What do you need?</label>
+      <select id="f-service" name="service">
+        <% serviceOptions.forEach(function (o) { %>
+          <option value="<%= o %>" <%= (typeof values !== 'undefined' && values.service === o) ? 'selected' : '' %>><%= o %></option>
+        <% }); %>
+      </select>
+
+      <label for="f-message">What is the job, and when is it due?</label>
+      <textarea id="f-message" name="message" rows="4" required
+        placeholder="e.g. 40 supplier logos to vectorise for a catalogue, needed by the 14th."><%= (typeof values !== 'undefined' && values.message) || '' %></textarea>
+
+      <div class="hp" aria-hidden="true">
+        <label for="f-website">Leave this empty</label>
+        <input id="f-website" name="website_url" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button class="btn btn-red" type="submit">Send it &rarr;</button>
+      <p class="it-foot">Goes straight to the team. We do not sell your details or add you to a list.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main" style="--acc:<%= w.accent %>">
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/work">Work</a> <span>/</span> <%= w.title %>
+    </nav>
+    <div class="sec-tag"><b>/01</b> <%= w.category %></div>
+    <h1><%= w.title %></h1>
+    <p class="lede"><%= w.client %> · <%= w.region %></p>
+    <div class="ribbon" style="margin-top:22px">
+      <% w.tags.forEach(function (t) { %><span class="chip"><%= t %></span><% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow">
+    <div class="case-block rv">
+      <h2>What was stuck</h2>
+      <p><%= w.bottleneck %></p>
+    </div>
+    <div class="case-block rv">
+      <h2>What we did</h2>
+      <p><%= w.did %></p>
+    </div>
+    <div class="case-block rv">
+      <h2>Outcome</h2>
+      <p><%= w.result %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="wrap">
+    <div class="ribbon">
+      <span class="lbl">More work:</span>
+      <% more.forEach(function (m) { %><a href="/work/<%= m.slug %>"><%= m.title %></a><% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

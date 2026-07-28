@@ -1,0 +1,101 @@
+<%- include('shell-head') %>
+<body>
+<%- include('shell-top') %>
+
+<header class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="muted">Signed in as <%= user.name %> · <%= user.role %></p>
+  </div>
+  <a class="btn btn-red" href="/crm/tickets#new">New job ticket</a>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><span>New leads</span><b><%= m.leadsNew %></b><i>of <%= m.leadsTotal %> total</i></div>
+  <div class="kpi"><span>Last 7 days</span><b><%= m.last7 %></b><i>enquiries received</i></div>
+  <div class="kpi"><span>Open tickets</span><b><%= m.ticketsOpen %></b><i><%= m.ticketsOverdue %> past due</i></div>
+  <% if (can.seeValue) { %>
+    <div class="kpi"><span>In pipeline</span><b>$<%= m.pipelineValue.toLocaleString('en-US') %></b><i>contacted + quoted</i></div>
+    <div class="kpi"><span>Won</span><b>$<%= m.wonValue.toLocaleString('en-US') %></b><i><%= m.winRate %>% win rate</i></div>
+  <% } %>
+</section>
+
+<div class="cols">
+  <section class="panel">
+    <div class="panel-head"><h2>Latest leads</h2><a href="/crm/leads">All leads &rarr;</a></div>
+    <table class="tbl">
+      <thead><tr><th>Name</th><th>Service</th><th>Status</th><th>Received</th></tr></thead>
+      <tbody>
+        <% if (!recentLeads.length) { %>
+          <tr><td colspan="4" class="empty">No leads yet. Submit the website contact form to see one arrive here.</td></tr>
+        <% } %>
+        <% recentLeads.forEach(function (l) { %>
+          <tr>
+            <td><a href="/crm/leads/<%= l.id %>"><b><%= l.name %></b></a><br><span class="muted sm"><%= l.company || l.email %></span></td>
+            <td class="sm"><%= l.service || '—' %></td>
+            <td><span class="pill s-<%= l.status %>"><%= l.status %></span></td>
+            <td class="sm muted"><%= l.created_at %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>My tickets</h2><a href="/crm/tickets?mine=1">Mine &rarr;</a></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Job</th><th>Status</th><th>Due</th></tr></thead>
+      <tbody>
+        <% if (!myTickets.length) { %>
+          <tr><td colspan="4" class="empty">Nothing assigned to you.</td></tr>
+        <% } %>
+        <% myTickets.forEach(function (t) { %>
+          <tr>
+            <td class="mono sm"><a href="/crm/tickets/<%= t.id %>"><%= t.ref %></a></td>
+            <td class="sm"><%= t.title %><% if (t.priority === 'rush') { %> <span class="pill p-rush">rush</span><% } %></td>
+            <td><span class="pill t-<%= t.status %>"><%= t.status.replace('_',' ') %></span></td>
+            <td class="sm muted"><%= t.due_at ? t.due_at.slice(0,10) : '—' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+</div>
+
+<div class="cols">
+  <section class="panel">
+    <div class="panel-head"><h2>Due and overdue</h2><a href="/crm/tickets">All tickets &rarr;</a></div>
+    <table class="tbl">
+      <thead><tr><th>Ref</th><th>Job</th><th>Owner</th><th>Due</th></tr></thead>
+      <tbody>
+        <% if (!dueTickets.length) { %><tr><td colspan="4" class="empty">Nothing scheduled.</td></tr><% } %>
+        <% dueTickets.forEach(function (t) { %>
+          <% var overdue = t.due_at && t.due_at < new Date().toISOString().slice(0,19).replace('T',' '); %>
+          <tr>
+            <td class="mono sm"><a href="/crm/tickets/<%= t.id %>"><%= t.ref %></a></td>
+            <td class="sm"><%= t.title %></td>
+            <td class="sm muted"><%= t.owner_name || 'Unassigned' %></td>
+            <td class="sm <%= overdue ? 'overdue' : 'muted' %>"><%= t.due_at.slice(0,10) %><%= overdue ? ' · late' : '' %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Activity</h2></div>
+    <ul class="feed">
+      <% if (!activity.length) { %><li class="empty">Nothing yet.</li><% } %>
+      <% activity.forEach(function (a) { %>
+        <li>
+          <span class="feed-act"><%= a.action.replace(/_/g,' ') %></span>
+          <span class="feed-meta"><%= a.entity_type %><%= a.entity_id ? ' #' + a.entity_id : '' %> · <%= a.user_name || 'website' %></span>
+          <% if (a.detail) { %><span class="feed-detail"><%= a.detail %></span><% } %>
+          <time class="mono"><%= a.created_at %></time>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>
+
+<%- include('shell-bot') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Contact</nav>
+    <div class="sec-tag"><b>/01</b> Contact</div>
+    <% if (sent) { %>
+      <h1>Got it. Reference #<%= ref %>.</h1>
+      <p class="lede">Your enquiry is in the queue and someone will come back within one business day, usually sooner. If it is urgent, call <a href="<%= brand.phoneUSHref %>"><%= brand.phoneUS %></a> and quote that reference.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="/services">Browse services &rarr;</a>
+        <a class="btn btn-ghost" href="/work">See the work</a>
+      </div>
+    <% } else { %>
+      <h1>Tell us what is stuck.</h1>
+      <p class="lede">A job, a deadline, or just a question about whether we handle something. No discovery call required before you get an answer.</p>
+    <% } %>
+  </div>
+</section>
+
+<% if (!sent) { %>
+  <%- include('../partials/intake') %>
+<% } %>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> Direct</div>
+    <h2 class="rv">Other ways to reach us</h2>
+    <div class="office-grid rv">
+      <div class="office-card">
+        <h3>Phone</h3>
+        <p><a href="<%= brand.phoneUSHref %>"><%= brand.phoneUS %></a> (US)<br>
+           <a href="<%= brand.phoneINHref %>"><%= brand.phoneIN %></a> (India)</p>
+      </div>
+      <div class="office-card">
+        <h3>Email</h3>
+        <p><a href="mailto:<%= brand.email %>"><%= brand.email %></a><br>Replies within one business day.</p>
+      </div>
+      <% brand.offices.forEach(function (o) { %>
+        <div class="office-card">
+          <h3><%= o.label %></h3>
+          <p><%- o.lines.join('<br>') %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> Work</nav>
+    <div class="sec-tag"><b>/01</b> Selected work</div>
+    <h1>Jobs, not case-study theatre.</h1>
+    <p class="lede">Each of these starts with the thing that was stuck, because that is what a prospective client is actually comparing against their own situation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="ribbon rv">
+      <span class="lbl">Categories:</span>
+      <% categories.forEach(function (c) { %><span class="chip"><%= c %></span><% }); %>
+    </div>
+    <div class="w-grid big rv" style="margin-top:34px">
+      <% work.forEach(function (w) { %>
+        <a class="w-card" href="/work/<%= w.slug %>" style="--acc:<%= w.accent %>">
+          <span class="w-thumb" aria-hidden="true"></span>
+          <span class="w-cat"><%= w.category %> · <%= w.region %></span>
+          <h3><%= w.title %></h3>
+          <p><%= w.bottleneck %></p>
+          <span class="svc-go">Read the job &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

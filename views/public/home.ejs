@@ -1,0 +1,218 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+
+<main id="main">
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="job-open"><i></i> Design · Websites · Marketing · Local search</span>
+      <h1>The work is fine. It is the <span class="grad">waiting</span> that costs you.</h1>
+      <p class="entity"><%= brand.name %> is a production studio and a growth team in one. We take the jobs that stall - artwork, websites, campaigns - and keep them moving.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#diag">Find your bottleneck &rarr;</a>
+        <a class="btn btn-ghost" href="/contact#start">Start a project</a>
+      </div>
+      <div class="stats">
+        <% stats.forEach(function (s) { %>
+          <div><b data-count="<%= s.value %>" data-suffix="<%= s.suffix %>"><%= s.value %><%= s.suffix %></b><span><%= s.label %></span></div>
+        <% }); %>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+      <div class="mark">
+        <svg viewBox="0 0 200 100" width="100%" height="100%" role="presentation">
+          <defs>
+            <linearGradient id="sg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#f5a623"/><stop offset="34%" stop-color="#e6399b"/>
+              <stop offset="67%" stop-color="#7b5cff"/><stop offset="100%" stop-color="#25c4e8"/>
+            </linearGradient>
+          </defs>
+          <path d="M40 50 C40 25 70 25 100 50 C130 75 160 75 160 50 C160 25 130 25 100 50 C70 75 40 75 40 50 Z"
+                fill="none" stroke="url(#sg)" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BELT -->
+<section class="belt-strip">
+  <div class="belt" id="belt">
+    <% ['Vector redraws','Virtual mockups','Press-ready artwork','Shopify builds','WordPress builds','Google Ads','Meta Ads','Technical SEO','Google Business Profile','Social content','White label','Same-day turnaround'].forEach(function (t) { %>
+      <span><%= t %></span>
+    <% }); %>
+  </div>
+</section>
+
+<!-- ============================================================ DIAGNOSTIC -->
+<section class="diag section" id="diag">
+  <div class="wrap">
+    <div class="sec-tag"><b>/01</b> The diagnostic</div>
+    <h2 class="rv">Four bottlenecks. Pick the one that sounds like this month.</h2>
+    <p class="lede rv">Most businesses do not have a marketing problem. They have one specific place where work stops moving, and everything downstream gets blamed for it.</p>
+
+    <div class="d-list rv">
+      <% pillars.forEach(function (p, idx) { %>
+        <div class="d-row<%= idx === 0 ? ' open' : '' %>" style="--acc:<%= p.accent %>">
+          <button class="d-head" type="button" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>">
+            <span class="d-num">0<%= idx + 1 %></span>
+            <span class="d-t"><%= p.bottleneck %></span>
+            <span class="d-ind" aria-hidden="true"></span>
+          </button>
+          <div class="d-body">
+            <div class="d-inner">
+              <h3><%= p.promise %></h3>
+              <p><%= p.body %></p>
+              <a class="btn btn-navy" href="<%= p.href %>">Fix my <%= p.label.toLowerCase() %> bottleneck &rarr;</a>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SERVICES -->
+<section class="section svc">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> What we run</div>
+    <h2 class="rv">Nine services, one queue.</h2>
+    <p class="lede rv">Everything below is delivered by the same team on the same ticket system, which is why a website launch and the artwork it needs do not have to be negotiated between two vendors.</p>
+    <div class="svc-grid rv">
+      <% services.forEach(function (s) { %>
+        <a class="svc-card" href="/services/<%= s.slug %>" style="--acc:<%= s.accent %>">
+          <span class="svc-eyebrow"><%= s.eyebrow %></span>
+          <h3><%= s.nav %></h3>
+          <p><%= s.lede.split('.')[0] %>.</p>
+          <span class="svc-go">Read more &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INDUSTRIES -->
+<section class="section industries">
+  <div class="wrap">
+    <div class="sec-tag"><b>/03</b> Who this is for</div>
+    <h2 class="rv">We know your production process already.</h2>
+    <p class="lede rv">Sixteen years in the same industries means we do not need a week to understand what an imprint area is, or why a rejected file at 4pm on a Friday is a crisis.</p>
+    <div class="ind-grid rv">
+      <% industries.forEach(function (i) { %>
+        <a class="ind-tile" href="/industries/<%= i.slug %>" style="--acc:<%= i.accent %>">
+          <b><%= i.nav %></b>
+          <p><%= i.lede.split('.')[0] %>.</p>
+          <span class="svc-go">See how &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WORK -->
+<section class="section wall">
+  <div class="wrap">
+    <div class="sec-tag"><b>/04</b> Selected work</div>
+    <h2 class="rv">Jobs, not case-study theatre.</h2>
+    <div class="w-grid rv">
+      <% work.forEach(function (w) { %>
+        <a class="w-card" href="/work/<%= w.slug %>" style="--acc:<%= w.accent %>">
+          <span class="w-thumb" aria-hidden="true"></span>
+          <span class="w-cat"><%= w.category %></span>
+          <h3><%= w.title %></h3>
+          <p><%= w.bottleneck %></p>
+        </a>
+      <% }); %>
+    </div>
+    <p class="rv" style="margin-top:26px"><a class="btn btn-line" href="/work">See all work &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ============================================================ APPROVALS -->
+<section class="section approvals">
+  <div class="wrap">
+    <div class="sec-tag"><b>/05</b> Signed off</div>
+    <h2 class="rv">Approvals from people with deadlines.</h2>
+    <div class="a-grid rv">
+      <% testimonials.forEach(function (t) { %>
+        <figure class="a-card">
+          <span class="stamp">Approved</span>
+          <blockquote class="q">“<%= t.quote %>”</blockquote>
+          <figcaption class="who"><%= t.who %> · <%= t.where %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PROCESS -->
+<section class="section line">
+  <div class="wrap">
+    <div class="sec-tag"><b>/06</b> How starting works</div>
+    <h2 class="rv">Three steps, none of them a workshop.</h2>
+    <div class="p-grid rv">
+      <% process.forEach(function (p) { %>
+        <div class="p-card"><span class="p-n"><%= p.n %></span><h3><%= p.title %></h3><p><%= p.body %></p></div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INSIGHTS -->
+<section class="section posts">
+  <div class="wrap">
+    <div class="sec-tag"><b>/07</b> Insights</div>
+    <h2 class="rv">Written for people who have to ship the work.</h2>
+    <div class="post-grid rv">
+      <% posts.forEach(function (p) { %>
+        <a class="post-card" href="/insights/<%= p.slug %>">
+          <span class="post-cat"><%= p.category %> · <%= p.readingTime %> min</span>
+          <h3><%= p.title %></h3>
+          <p><%= p.excerpt %></p>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="sec-tag"><b>/08</b> Questions</div>
+    <h2 class="rv">The things people ask before they call.</h2>
+    <div class="fq-list rv">
+      <% faqs.forEach(function (f, i) { %>
+        <details class="fq"<%= i === 0 ? ' open' : '' %>>
+          <summary><span class="qn">Q.0<%= i + 1 %></span><%= f.q %></summary>
+          <div class="a"><%= f.a %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+
+</main>
+
+<script type="application/ld+json">
+<%- JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': '#org', name: brand.name, description: brand.positioning,
+      email: brand.email, telephone: brand.phoneUS,
+      areaServed: ['United States', 'United Arab Emirates', 'India'],
+      address: brand.offices.map(o => ({ '@type': 'PostalAddress', addressCountry: o.label, streetAddress: o.lines.join(', ') })) },
+    { '@type': 'WebSite', '@id': '#site', name: brand.name, publisher: { '@id': '#org' } },
+    { '@type': 'FAQPage', mainEntity: faqs.map(f => ({
+        '@type': 'Question', name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  ]
+}) %>
+</script>
+
+<%- include('../partials/footer') %>

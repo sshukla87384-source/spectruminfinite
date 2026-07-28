@@ -1,0 +1,86 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> About</nav>
+    <div class="sec-tag"><b>/01</b> About</div>
+    <h1>A production studio that learned marketing, not the other way round.</h1>
+    <p class="lede">We started in artwork. Sixteen years of preparing files that had to survive a press, a screen or an embroidery head taught us something most agencies never have to learn: a deadline is a physical event, and being late is not a creative choice.</p>
+    <div class="stats">
+      <% stats.forEach(function (s) { %>
+        <div><b data-count="<%= s.value %>" data-suffix="<%= s.suffix %>"><%= s.value %><%= s.suffix %></b><span><%= s.label %></span></div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow article">
+    <h2>What we actually are</h2>
+    <p>Two teams in two timezones - New Jersey and Mumbai - running one queue. That structure is not a cost decision dressed up as a benefit; it is the only way same-day artwork turnaround works for a client in the US.</p>
+    <p>The work splits into four groups: getting artwork production-ready, building websites that hold up commercially, running paid acquisition against real numbers, and keeping the local and social presence in a state that does not lose you the call.</p>
+    <h2>How we are different from the agency you left</h2>
+    <p>We will tell you when something is not worth doing. If your ad spend is too low for the data to mean anything, we would rather put that money into artwork capacity or search visibility than take a management fee for babysitting a budget that cannot win.</p>
+    <p>We also do not do the thing where a strategist presents and someone junior delivers. The people who scope your job are the people who run it.</p>
+    <h2>What we will not claim</h2>
+    <p>No guaranteed rankings. No promised return on ad spend. No case studies with numbers we cannot show you the source of. Those three restraints cost us some deals and save every client who stays.</p>
+  </div>
+</section>
+
+<section class="section line">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> How starting works</div>
+    <h2 class="rv">Three steps, none of them a workshop.</h2>
+    <div class="p-grid rv">
+      <% process.forEach(function (p) { %>
+        <div class="p-card"><span class="p-n"><%= p.n %></span><h3><%= p.title %></h3><p><%= p.body %></p></div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section approvals">
+  <div class="wrap">
+    <div class="sec-tag"><b>/03</b> Signed off</div>
+    <h2 class="rv">What clients say when asked</h2>
+    <div class="a-grid rv">
+      <% testimonials.forEach(function (t) { %>
+        <figure class="a-card">
+          <span class="stamp">Approved</span>
+          <blockquote class="q">&ldquo;<%= t.quote %>&rdquo;</blockquote>
+          <figcaption class="who"><%= t.who %> · <%= t.where %></figcaption>
+        </figure>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-tag"><b>/04</b> Where we are</div>
+    <h2 class="rv">Two offices, three regions</h2>
+    <div class="office-grid rv">
+      <% brand.offices.forEach(function (o) { %>
+        <div class="office-card">
+          <h3><%= o.label %></h3>
+          <p><%- o.lines.join('<br>') %></p>
+        </div>
+      <% }); %>
+      <div class="office-card">
+        <h3>Reach us</h3>
+        <p>
+          <a href="<%= brand.phoneUSHref %>"><%= brand.phoneUS %></a><br>
+          <a href="<%= brand.phoneINHref %>"><%= brand.phoneIN %></a><br>
+          <a href="mailto:<%= brand.email %>"><%= brand.email %></a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<%- include('../partials/footer') %>

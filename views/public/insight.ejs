@@ -1,0 +1,43 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main">
+<section class="ip-hero">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/insights">Insights</a> <span>/</span> <%= p.category %>
+    </nav>
+    <div class="sec-tag"><b>/</b> <%= p.category %> · <%= p.readingTime %> min read</div>
+    <h1><%= p.title %></h1>
+    <p class="lede"><%= p.excerpt %></p>
+    <p class="mono byline">Published <%= new Date(p.date).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }) %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap narrow article">
+    <% p.body.forEach(function (b) { %>
+      <% if (b[0]) { %><h2><%= b[0] %></h2><% } %>
+      <p><%= b[1] %></p>
+    <% }); %>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="wrap">
+    <div class="ribbon">
+      <span class="lbl">Keep reading:</span>
+      <% more.forEach(function (m) { %><a href="/insights/<%= m.slug %>"><%= m.title %></a><% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<script type="application/ld+json">
+<%- JSON.stringify({ '@context':'https://schema.org', '@type':'BlogPosting',
+  headline: p.title, datePublished: p.date, description: p.excerpt,
+  author: { '@type':'Organization', name: brand.name },
+  publisher: { '@type':'Organization', name: brand.name } }) %>
+</script>
+<%- include('../partials/footer') %>

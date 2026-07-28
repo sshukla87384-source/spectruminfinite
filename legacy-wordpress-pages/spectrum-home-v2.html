@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design, Web, Marketing and AI Partner | Spectrum Infinite</title>
+<link rel="canonical" href="https://spectruminfinite.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spectrum Infinite">
+<meta property="og:title" content="Design, Web, Marketing and AI Partner | Spectrum Infinite">
+<meta property="og:description" content="Spectrum Infinite helps businesses move from idea to market faster with design, websites, marketing, and AI systems that cut delays. See how we help.">
+<meta property="og:url" content="https://spectruminfinite.com/">
+<meta property="og:image" content="https://spectruminfinite.com/wp-content/uploads/2025/12/spectrum_logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Spectrum Infinite helps businesses move from idea to market faster with design, websites, marketing, and AI systems that cut delays. See how we help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<noscript><style>
+  /* Reveal animations are JS-driven; without JS .rv would stay at
+     opacity:0 and the page would look empty. Show everything. */
+  .rv,.b-chip,.layer,.stamp-watch{opacity:1!important;transform:none!important}
+</style></noscript>
+
+<style>
+/* ============================================================
+   SPECTRUM INFINITE HOMEPAGE V2 : "THE PRODUCTION FLOOR"
+   Job tickets, proof stamps, registration marks, conveyors.
+   Navy #0f1a70 | Ice #e6ebff | Ink #252728 | Red #ef2929
+   ============================================================ */
+:root{
+  --navy:#0f1a70;--navy-deep:#0a1054;--navy-ink:#070b3b;
+  --ice:#e6ebff;--ink:#252728;--white:#fff;--paper:#f4f6ff;
+  --red:#ef2929;--red-dark:#d31f1f;
+  --c1:#f5a623;--c2:#e6399b;--c3:#7b5cff;--c4:#25c4e8;
+  --spectrum:linear-gradient(90deg,#f5a623 0%,#e6399b 34%,#7b5cff 67%,#25c4e8 100%);
+  --display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --body:'Instrument Sans',-apple-system,Segoe UI,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --maxw:1240px;--rule:1px solid rgba(15,26,112,.16)
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);color:var(--ink);background:var(--white);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:1.02;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+/* section tag: "/01 THE PROBLEM" */
+.sec-tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--navy);display:flex;align-items:center;gap:12px;margin-bottom:26px;text-transform:uppercase}
+.sec-tag::after{content:"";flex:1;border-top:var(--rule)}
+.sec-tag b{color:var(--red);font-weight:600}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;padding:16px 30px;border-radius:4px;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;border:0;cursor:pointer;font-family:var(--body)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-red{background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--navy)}
+.btn-red:hover{background:var(--red-dark);box-shadow:6px 6px 0 var(--navy);transform:translate(-2px,-2px)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.btn-ghost:hover{border-color:#fff}
+.btn-navy{background:var(--navy);color:#fff;box-shadow:4px 4px 0 rgba(15,26,112,.25)}
+.btn-navy:hover{box-shadow:6px 6px 0 rgba(15,26,112,.3);transform:translate(-2px,-2px)}
+/* stamp */
+.stamp{position:absolute;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--red);border:3px solid var(--red);padding:6px 14px;font-size:20px;transform:rotate(-8deg) scale(1.6);opacity:0;border-radius:6px;pointer-events:none;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .82 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .82 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamped .stamp{animation:thud .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes thud{0%{opacity:0;transform:rotate(-8deg) scale(1.7)}60%{opacity:.95;transform:rotate(-8deg) scale(.94)}100%{opacity:.92;transform:rotate(-8deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.stamped .stamp{animation:none;opacity:.92;transform:rotate(-8deg)}}
+/* registration corner marks */
+.regmarks::before,.regmarks::after,.regmarks .rm::before,.regmarks .rm::after{content:"";position:absolute;width:14px;height:14px;border:0 solid var(--navy)}
+.regmarks::before{top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.regmarks::after{top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.regmarks .rm::before{bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.regmarks .rm::after{bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px)}
+.rv.on{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* ================= HEADER ================= */
+.hd{position:sticky;top:0;z-index:80;background:rgba(7,11,59,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(230,235,255,.14)}
+.hd .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--display);color:#fff;text-decoration:none;font-size:21px;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.logo b{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .est{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ice);opacity:.6;border:1px solid rgba(230,235,255,.3);padding:3px 7px;border-radius:3px}
+.nav ul{display:flex;align-items:center;gap:28px;list-style:none}
+.nav a{color:var(--ice);text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+.nav a:hover{opacity:1}
+.nav .cta{background:var(--red);color:#fff;padding:10px 20px;border-radius:4px;font-weight:700;opacity:1}
+@media(max-width:980px){.nav ul{display:none}}
+
+/* ================= HERO ================= */
+.hero{background:var(--navy-ink);color:#fff;position:relative;overflow:hidden;
+  background-image:radial-gradient(90% 70% at 85% 0%,#131c86 0%,transparent 55%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* ambient hero video: enhancement layer only. Desktop, motion-OK visitors.
+   The HTML assembly line stays the readable layer; page is complete without this. */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;pointer-events:none;transition:opacity 1.4s ease}
+.hero.video-on .hero-video{opacity:.16}
+.hero>.wrap{position:relative;z-index:2}
+@media(max-width:980px){.hero-video{display:none}}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center;padding:84px 0 74px}
+.hero .job-open{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--ice);border:1px dashed rgba(230,235,255,.4);padding:8px 14px;border-radius:4px;margin-bottom:28px;text-transform:uppercase}
+.hero .job-open i{width:8px;height:8px;border-radius:50%;background:#3ddc84;display:inline-block;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.hero .job-open i{animation:none}}
+.hero h1{font-size:clamp(44px,5.6vw,84px);color:#fff;margin-bottom:26px}
+.hero h1 .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .entity{color:var(--ice);opacity:.92;max-width:54ch;font-size:clamp(16px,1.4vw,19px);margin-bottom:34px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:38px}
+.hero .stats{display:flex;gap:0;border-top:1px solid rgba(230,235,255,.2)}
+.hero .stats div{padding:16px 30px 0 0;margin-right:30px}
+.hero .stats b{font-family:var(--display);font-size:24px;color:#fff;display:block}
+.hero .stats span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ice);opacity:.7;text-transform:uppercase}
+
+/* before/after rig */
+.rig{position:relative}
+.rig-frame{position:relative;border:1px solid rgba(230,235,255,.25);border-radius:10px;overflow:hidden;background:
+  repeating-conic-gradient(rgba(230,235,255,.08) 0% 25%, transparent 0% 50%) 0 0/22px 22px, #0d1560;user-select:none;touch-action:none}
+.rig-frame svg{width:100%;height:auto;display:block}
+.after-layer{position:absolute;inset:0;background:#fff;clip-path:inset(0 0 0 var(--cut,50%))}
+.divider{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:var(--red);z-index:5;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.divider::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rig input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:6;margin:0}
+.rig .tag{position:absolute;top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;padding:5px 10px;border-radius:3px;z-index:4;text-transform:uppercase}
+.rig .tag.before{left:12px;background:rgba(7,11,59,.75);color:var(--ice);border:1px solid rgba(230,235,255,.3)}
+.rig .tag.after{right:12px;background:var(--navy);color:#fff;border:1px solid var(--navy)}
+.rig-hint{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ice);opacity:.65;text-transform:uppercase;text-align:center;margin-top:10px}
+/* job ticket under rig */
+.ticket{margin-top:16px;background:var(--paper);color:var(--ink);border-radius:8px;display:flex;align-items:center;gap:0;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:18px;height:18px;background:var(--navy-ink);border-radius:50%;top:50%;transform:translateY(-50%)}
+.ticket::before{left:-9px}.ticket::after{right:-9px}
+.ticket .cell{padding:14px 18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border-right:1px dashed rgba(15,26,112,.3);flex:1}
+.ticket .cell b{display:block;font-size:13px;color:var(--navy);font-weight:600}
+.ticket .barcode{flex:0 0 74px;align-self:stretch;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 5px,var(--navy) 5px 6px,transparent 6px 10px);margin:12px 16px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:64px 0 60px}.ticket .cell:nth-child(3){display:none}}
+
+/* conveyor marquee */
+.belt{background:var(--red);color:#fff;overflow:hidden;padding:12px 0;border-top:3px solid var(--navy-ink);border-bottom:3px solid var(--navy-ink)}
+.belt-track{display:flex;width:max-content;animation:belt 26s linear infinite;gap:0}
+.belt:hover .belt-track{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-50%)}}
+.belt span{font-family:var(--display);font-size:17px;letter-spacing:.1em;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;gap:22px}
+.belt span::after{content:"\25C6";font-size:9px;opacity:.7}
+@media (prefers-reduced-motion:reduce){.belt-track{animation:none}}
+
+/* ================= AEO SPEC SHEET ================= */
+.spec{padding:84px 0 30px}
+.spec-card{position:relative;border:1.5px solid var(--navy);background:#fff;padding:36px 42px;max-width:980px}
+.spec-card .spec-no{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--red);text-transform:uppercase;margin-bottom:12px;display:block}
+.spec-card p{font-size:18.5px;line-height:1.65;max-width:75ch}
+.spec-card p strong{color:var(--navy)}
+
+/* ================= DIAGNOSTIC ================= */
+.diag{padding:90px 0}
+.diag h2{font-size:clamp(34px,5vw,64px);color:var(--navy);max-width:14ch;margin-bottom:8px}
+.diag .lede{max-width:58ch;font-size:clamp(16.5px,1.5vw,19px);margin:18px 0 54px}
+.d-row{border-top:var(--rule)}
+.d-row:last-of-type{border-bottom:var(--rule)}
+.d-head{width:100%;display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:24px;padding:26px 6px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--body);transition:background .2s}
+.d-head:hover{background:var(--paper)}
+.d-head .num{font-family:var(--display);font-size:clamp(34px,4vw,54px);color:transparent;-webkit-text-stroke:1.5px var(--navy);line-height:1}
+.d-row.open .d-head .num{color:var(--acc);-webkit-text-stroke:0}
+.d-head .t{font-family:var(--display);font-size:clamp(22px,3vw,38px);text-transform:uppercase;color:var(--navy);line-height:1.05}
+.d-head .ind{font-family:var(--mono);font-size:22px;color:var(--red);transition:transform .25s}
+.d-row.open .d-head .ind{transform:rotate(45deg)}
+.d-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.d-body{transition:none}}
+.d-inner{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:4px 6px 38px}
+.d-inner>div{max-width:760px}
+.d-inner .pain{font-size:18px;font-weight:600;color:var(--ink);border-left:4px solid var(--acc);padding-left:16px;margin-bottom:16px}
+.d-inner .fix{margin-bottom:20px;color:#444}
+.d-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.d-chips span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--acc);color:var(--navy);padding:6px 11px;border-radius:3px}
+@media(max-width:760px){.d-head{grid-template-columns:64px 1fr auto}.d-inner{grid-template-columns:1fr;padding-left:6px}}
+
+/* ================= PROOF WALL ================= */
+.wall{background:var(--navy-ink);color:#fff;padding:90px 0 80px;position:relative;overflow:hidden}
+.wall .sec-tag{color:var(--ice)}.wall .sec-tag::after{border-color:rgba(230,235,255,.25)}
+.wall h2{color:#fff;font-size:clamp(32px,4.4vw,56px);max-width:16ch}
+.wall .lede{color:var(--ice);opacity:.85;max-width:60ch;margin:18px 0 44px}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 26px;scrollbar-width:thin}
+.rail::-webkit-scrollbar{height:6px}
+.rail::-webkit-scrollbar-thumb{background:rgba(230,235,255,.3);border-radius:3px}
+.job{flex:0 0 300px;scroll-snap-align:start;background:var(--paper);color:var(--ink);border-radius:8px;position:relative;padding:22px 22px 20px;box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.job::before{content:"";position:absolute;top:-7px;left:24px;right:24px;height:14px;background:radial-gradient(circle at 7px 7px,var(--navy-ink) 6px,transparent 6.5px) 0 0/28px 14px repeat-x}
+.job .no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--red);text-transform:uppercase;display:block;margin-bottom:10px}
+.job h3{font-size:19px;color:var(--navy);margin-bottom:6px}
+.job .ind-tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#555;display:block;margin-bottom:14px}
+.job p{font-size:14.5px;color:#333;border-top:1px dashed rgba(15,26,112,.3);padding-top:12px}
+.job .stamp{right:10px;bottom:14px;font-size:15px;padding:4px 10px}
+.rail-hint{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);opacity:.6}
+
+/* ================= NUMBERS + SYSTEM ================= */
+.numbers{padding:0 0 90px;background:var(--navy-ink)}
+.num-band{background:#fff;border-radius:12px;padding:46px 40px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;transform:translateY(46px);margin-top:-46px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;z-index:3}
+.num-band .n{border-left:var(--rule);padding-left:22px}
+.num-band .n:first-child{border-left:0;padding-left:0}
+.num-band b{font-family:var(--display);font-size:clamp(40px,4.6vw,66px);color:var(--navy);display:block;line-height:1}
+.num-band b em{font-style:normal;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num-band span{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+@media(max-width:860px){.num-band{grid-template-columns:1fr 1fr}.num-band .n{border:0;padding:0}}
+.system{background:var(--paper);padding:150px 0 90px}
+.system .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:start}
+.system h2{font-size:clamp(30px,4vw,50px);color:var(--navy);max-width:16ch}
+.sys-points{margin-top:34px}
+.sys-points .pt{border-top:var(--rule);padding:22px 0;display:grid;grid-template-columns:56px 1fr;gap:18px}
+.sys-points .pt:last-child{border-bottom:var(--rule)}
+.sys-points .pt i{font-family:var(--mono);font-size:12px;color:var(--red);padding-top:5px}
+.sys-points .pt b{display:block;font-size:17.5px;color:var(--navy);margin-bottom:4px}
+.sys-points .pt p{font-size:15.5px;color:#444}
+.stackv2{display:grid;gap:8px;position:sticky;top:110px}
+.stackv2 .layer{background:#fff;border:1.5px solid rgba(15,26,112,.16);padding:15px 20px;font-weight:700;color:var(--navy);display:flex;justify-content:space-between;align-items:center;font-size:15.5px;box-shadow:5px 5px 0 rgba(15,26,112,.08)}
+.stackv2 .layer span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#777;text-transform:uppercase}
+.stackv2 .cap{font-size:14px;color:#555;margin-top:12px}
+@media(max-width:900px){.system .grid{grid-template-columns:1fr}.stackv2{position:static}}
+
+/* ================= APPROVALS + INDUSTRIES ================= */
+.approvals{padding:90px 0 70px}
+.a-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.a-card{background:#fff;border:1.5px solid rgba(15,26,112,.16);padding:28px 26px 30px;position:relative}
+.a-card .q{font-size:15.5px;color:#333;margin-bottom:18px}
+.a-card .who{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+.a-card .stamp{right:14px;top:-14px;font-size:14px;padding:4px 10px;background:#fff}
+@media(max-width:900px){.a-grid{grid-template-columns:1fr}}
+.ind-ribbon{margin-top:64px;border-top:var(--rule);border-bottom:var(--rule);padding:22px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ind-ribbon .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-right:12px}
+.ind-ribbon a{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid rgba(15,26,112,.3);padding:8px 14px;border-radius:3px;transition:background .15s,color .15s}
+.ind-ribbon .chip{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--navy);border:1px solid rgba(15,26,112,.3);padding:8px 14px;border-radius:3px;transition:background .15s,color .15s;cursor:default}
+.ind-ribbon a:hover{background:var(--navy);color:#fff}
+
+/* ================= PROCESS ================= */
+.line{background:var(--navy);color:#fff;padding:90px 0}
+.line .sec-tag{color:var(--ice)}.line .sec-tag::after{border-color:rgba(230,235,255,.25)}
+.line h2{color:#fff;font-size:clamp(30px,4vw,50px)}
+.track{position:relative;margin-top:70px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.track::before{content:"";position:absolute;top:26px;left:8%;right:8%;border-top:2px dashed rgba(230,235,255,.35)}
+.track .dot{position:absolute;top:20px;left:8%;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(239,41,41,.25)}
+.track.go .dot{animation:travel 2.4s cubic-bezier(.5,.05,.4,1) forwards}
+@keyframes travel{0%{left:8%}50%{left:48%}100%{left:88%}}
+@media (prefers-reduced-motion:reduce){.track.go .dot{animation:none;left:88%}}
+.station{text-align:left;position:relative;padding-top:60px}
+.station::before{content:attr(data-n);position:absolute;top:0;left:0;width:54px;height:54px;border-radius:50%;background:var(--navy-ink);border:2px solid rgba(230,235,255,.4);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:19px}
+.station b{font-family:var(--display);font-size:21px;text-transform:uppercase;display:block;margin-bottom:8px;letter-spacing:.03em}
+.station p{color:var(--ice);opacity:.85;font-size:15px;max-width:34ch}
+@media(max-width:820px){.track{grid-template-columns:1fr}.track::before,.track .dot{display:none}}
+
+/* ================= FAQ ================= */
+.faq{padding:90px 0}
+.faq-list{margin-top:44px;max-width:860px}
+.fq{border-top:var(--rule)}
+.fq:last-child{border-bottom:var(--rule)}
+.fq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:74px 1fr auto;gap:18px;align-items:center;padding:22px 4px;font-weight:700;font-size:17.5px;color:var(--navy)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary .qn{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.08em}
+.fq summary::after{content:"+";font-family:var(--display);font-size:26px;color:var(--red);transition:transform .2s}
+.fq[open] summary::after{transform:rotate(45deg)}
+.fq .a{padding:0 4px 24px 92px;max-width:75ch;color:#444}
+@media(max-width:700px){.fq summary{grid-template-columns:1fr auto}.fq summary .qn{display:none}.fq .a{padding-left:4px}}
+
+/* ================= INTAKE ================= */
+.intake{background:var(--navy-ink);color:#fff;padding:100px 0;position:relative;overflow:hidden;
+  background-image:radial-gradient(80% 90% at 50% 110%,#131c86 0%,transparent 60%)}
+.intake-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.intake h2{color:#fff;font-size:clamp(32px,4.4vw,56px);max-width:15ch;margin-bottom:18px}
+.intake .sub{color:var(--ice);opacity:.9;max-width:46ch;margin-bottom:28px}
+.intake .phone{font-family:var(--mono);font-size:13px;color:var(--ice);opacity:.85;letter-spacing:.05em}
+.intake .phone a{color:#fff;font-weight:600;text-decoration:none}
+.iticket{background:var(--paper);color:var(--ink);border-radius:10px;padding:34px 34px 30px;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.iticket::before,.iticket::after{content:"";position:absolute;width:20px;height:20px;background:var(--navy-ink);border-radius:50%;top:50%;transform:translateY(-50%)}
+.iticket::before{left:-10px}.iticket::after{right:-10px}
+.iticket .it-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed rgba(15,26,112,.35);padding-bottom:14px;margin-bottom:22px}
+.iticket .it-head b{font-family:var(--display);text-transform:uppercase;font-size:19px;color:var(--navy);letter-spacing:.04em}
+.iticket .it-head span{font-family:var(--mono);font-size:11px;color:var(--red);letter-spacing:.1em;text-transform:uppercase}
+.iticket label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#555;margin:16px 0 6px}
+.iticket select,.iticket input{width:100%;padding:13px 14px;border:1.5px solid rgba(15,26,112,.3);border-radius:5px;font-family:var(--body);font-size:15.5px;background:#fff;color:var(--ink)}
+.iticket select:focus,.iticket input:focus{outline:2px solid var(--red);outline-offset:1px}
+.iticket .btn{width:100%;justify-content:center;margin-top:24px}
+.iticket .note{font-size:13px;color:#555;text-align:center;margin-top:12px}
+@media(max-width:900px){.intake-grid{grid-template-columns:1fr}}
+
+/* ================= FOOTER ================= */
+.ft{background:#04072b;color:var(--ice);padding:40px 0;font-size:14px}
+.ft .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+.ft a{color:var(--ice);text-decoration:none;opacity:.85;margin-right:18px}
+.ft a:hover{opacity:1}
+
+/* ================= ASSEMBLY LINE CIRCULAR STYLE ================= */
+.assembly-circle-container {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  height: 540px;
+  margin: 0 auto;
+}
+.circle-track {
+  position: absolute;
+  inset: 50px;
+  border-radius: 50%;
+  border: 2.5px dashed rgba(230, 235, 255, 0.16);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  background: rgba(13, 21, 96, 0.2);
+}
+.circle-track::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 235, 255, 0.08);
+}
+.laser-wrapper {
+  position: absolute;
+  inset: 50px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  transform: rotate(0deg);
+}
+.orbital-laser {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 16px 5px var(--red);
+}
+
+.assembly-card, .station-node {
+  position: absolute;
+  width: 120px;
+  height: 95px;
+  background: var(--navy-deep);
+  border: 1.5px solid rgba(230, 235, 255, 0.2);
+  border-radius: 6px;
+  padding: 10px 8px;
+  color: #fff;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  cursor: pointer;
+  text-align: left;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+.assembly-card {
+  background: rgba(15, 26, 112, 0.75);
+  border-style: dashed;
+  cursor: default;
+}
+.assembly-card.idea-card {
+  border-color: rgba(230, 235, 255, 0.3);
+}
+.assembly-card.launch-card {
+  border-style: solid;
+  border-color: var(--c4);
+  box-shadow: 0 0 12px rgba(37, 196, 232, 0.15);
+}
+.station-node.node-design { --accent-color: var(--c1); --accent-rgb: 245, 166, 35; }
+.station-node.node-dev { --accent-color: var(--c4); --accent-rgb: 37, 196, 232; }
+.station-node.node-mkt { --accent-color: var(--c2); --accent-rgb: 230, 57, 155; }
+.station-node.node-ai { --accent-color: var(--c3); --accent-rgb: 123, 92, 255; }
+
+.station-node .status-led {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.station-node[data-active="true"] .status-led {
+  background: var(--accent-color);
+  box-shadow: 0 0 6px var(--accent-color);
+}
+.station-node[data-active="true"] {
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45), 0 0 10px rgba(var(--accent-rgb), 0.3);
+  background: var(--navy-ink);
+}
+.station-node:hover {
+  border-color: var(--accent-color);
+  background: var(--navy-ink);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(var(--accent-rgb), 0.4);
+}
+.station-node .mono-tag, .assembly-card .mono-tag {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  color: var(--ice);
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+}
+.assembly-card.idea-card .mono-tag { color: var(--c1); }
+.assembly-card.launch-card .mono-tag { color: var(--c4); }
+
+.station-node b, .assembly-card b {
+  font-family: var(--display);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: block;
+  line-height: 1.1;
+}
+.station-node .output-preview, .assembly-card .output-preview {
+  font-size: 8px;
+  color: var(--ice);
+  opacity: 0.85;
+  margin-top: 4px;
+  line-height: 1.25;
+  font-family: var(--body);
+}
+
+/* Popups / Tooltips */
+.station-node .badge-popup {
+  position: absolute;
+  bottom: 115%;
+  left: 50%;
+  transform: translateX(-50%) translate3d(0, 10px, 0);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  padding: 8px 10px;
+  width: 150px;
+  font-size: 10px;
+  line-height: 1.3;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 20;
+}
+.station-node .badge-popup::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--paper);
+}
+.station-node:hover .badge-popup {
+  opacity: 1;
+  transform: translateX(-50%) translate3d(0, 0, 10px);
+}
+
+/* Shipped stamp effect */
+.launch-card .stamp-shipped {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(2);
+  font-family: var(--display);
+  font-size: 11px;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  padding: 1px 4px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  background: rgba(244, 246, 255, 0.95);
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+.launch-card[data-shipped="true"] .stamp-shipped {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+}
+
+/* Diagnostic splits layout */
+.diag-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 32px;
+  align-items: center;
+}
+.diag-text {
+  flex: 1;
+}
+.diag-visual {
+  flex: 1;
+  width: 100%;
+}
+.diag-visual .rig {
+  margin-top: 0;
+  max-width: 440px;
+  margin-left: auto;
+}
+.diag-visual .rig-frame {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Pre-press Registration Marks Background Visuals */
+.reg-mark {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+.reg-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Accordion Circle Gauge indicator */
+.diag-circle-num {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diag-circle-num .num {
+  font-family: var(--display);
+  font-size: clamp(24px, 3.5vw, 34px);
+  position: absolute;
+  z-index: 2;
+  margin-top: -2px;
+  -webkit-text-stroke: 0 !important;
+  color: var(--navy);
+}
+.diag-circle-num .dial-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.diag-circle-num .ring-active {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+/* Mobile version - stacked checklist */
+@media(max-width: 980px) {
+  .assembly-circle-container {
+    height: auto;
+    max-width: 100%;
+  }
+  .circle-track {
+    position: static;
+    transform: none!important;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(13, 21, 96, 0.2);
+    border: 1px solid rgba(230, 235, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    height: auto;
+    display: block;
+  }
+  .circle-track::before {
+    display: none;
+  }
+  .nodes-container {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+    display: flex;
+  }
+  .laser-wrapper {
+    display: none;
+  }
+  .assembly-card, .station-node {
+    position: static;
+    flex: none;
+    width: 100%;
+    height: auto;
+    transform: none!important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15)!important;
+    padding: 12px 14px;
+  }
+  .station-node .badge-popup {
+    position: static;
+    transform: none!important;
+    width: 100%;
+    opacity: 1;
+    pointer-events: auto;
+    margin-top: 8px;
+    box-shadow: none;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--ice);
+    padding: 6px 0 0;
+    display: none;
+  }
+  .station-node:hover .badge-popup, .station-node[data-active="true"] .badge-popup {
+    display: block;
+  }
+  .station-node .badge-popup::after {
+    display: none;
+  }
+  .diag-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .diag-visual .rig {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  .orbital-laser, .reg-mark svg {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap nav">
+    <a class="logo" href="/">Spectrum <b>Infinite</b> <span class="est">EST. 16 YRS</span></a>
+    <ul>
+      <li><a href="#diag">Services</a></li><li><a href="#approvals">Industries</a></li>
+      <li><a href="#wall">Work</a></li><li><a href="#faq">FAQ</a></li>
+      <li><a class="cta" href="#intake">Open a Job Ticket</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ S1 HERO: THE BUSINESS ASSEMBLY LINE ============ -->
+<section class="hero">
+  <!-- Ambient brand loop (assets/spectrum-hero-loop.mp4). Loads lazily on capable
+       desktops only; the page renders identically if this file is absent. -->
+  <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src="assets/spectrum-hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="job-open"><i></i> Design &middot; Development &middot; Marketing &middot; AI Systems</span>
+      <h1>We help businesses ship the work <span class="grad">buyers actually see.</span></h1>
+      <p class="entity">Spectrum Infinite connects design, development, marketing, and AI systems so your ideas move faster from plan to page, campaign, inquiry, and follow-up.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#intake">Start a project &rarr;</a>
+        <a class="btn btn-ghost" href="#diag">See how the system works</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="16" data-suffix="+">16+</b><span>Years in production</span></div>
+        <div><b data-count="1000" data-suffix="+">1000+</b><span>Businesses served</span></div>
+        <div><b data-count="48" data-suffix="h">48h</b><span>Landing pages</span></div>
+        <div><b>US/EU/IN/UAE</b><span>Regions served</span></div>
+      </div>
+    </div>
+
+    <div class="assembly-circle-container" aria-label="Spectrum Infinite business assembly floor">
+      <div class="circle-track">
+        <div class="laser-wrapper" id="laserWrapper"><div class="orbital-laser"></div></div>
+        
+        <!-- Input Card -->
+        <div class="assembly-card idea-card" style="left: 0%; top: 50%;">
+          <span class="mono-tag">[ INPUT ]</span>
+          <b>Raw Idea</b>
+          <div class="output-preview">Unstructured plans</div>
+        </div>
+        
+        <!-- Stations -->
+        <div class="station-node node-design" data-station="01" style="left: 25%; top: 6.7%;">
+          <span class="status-led"></span>
+          <span class="mono-tag">STATION 01</span>
+          <b>Design</b>
+          <div class="output-preview">Brand assets &amp; art</div>
+          <div class="badge-popup">
+            <strong>Design Deliverables:</strong>
+            <div style="margin-top:4px; opacity:0.8; font-size: 9px; line-height: 1.2;">
+              &middot; Brand systems<br>
+              &middot; Production artwork<br>
+              &middot; Sales collateral<br>
+              &middot; Packaging &amp; creative
+            </div>
+          </div>
+        </div>
+        
+        <div class="station-node node-dev" data-station="02" style="left: 75%; top: 6.7%;">
+          <span class="status-led"></span>
+          <span class="mono-tag">STATION 02</span>
+          <b>Development</b>
+          <div class="output-preview">Live website &amp; forms</div>
+          <div class="badge-popup">
+            <strong>Web Deliverables:</strong>
+            <div style="margin-top:4px; opacity:0.8; font-size: 9px; line-height: 1.2;">
+              &middot; WordPress websites<br>
+              &middot; 48h landing pages<br>
+              &middot; Quote &amp; intake forms<br>
+              &middot; Shopify e-commerce
+            </div>
+          </div>
+        </div>
+        
+        <div class="station-node node-mkt" data-station="03" style="left: 100%; top: 50%;">
+          <span class="status-led"></span>
+          <span class="mono-tag">STATION 03</span>
+          <b>Marketing</b>
+          <div class="output-preview">Meta, Google &amp; SEO</div>
+          <div class="badge-popup">
+            <strong>Marketing Deliverables:</strong>
+            <div style="margin-top:4px; opacity:0.8; font-size: 9px; line-height: 1.2;">
+              &middot; Meta &amp; Google Ads<br>
+              &middot; LinkedIn campaigns<br>
+              &middot; Email sequences<br>
+              &middot; SEO &amp; AEO visibility
+            </div>
+          </div>
+        </div>
+        
+        <div class="station-node node-ai" data-station="04" style="left: 75%; top: 93.3%;">
+          <span class="status-led"></span>
+          <span class="mono-tag">STATION 04</span>
+          <b>AI Systems</b>
+          <div class="output-preview">Sales lead workflows</div>
+          <div class="badge-popup">
+            <strong>AI System Deliverables:</strong>
+            <div style="margin-top:4px; opacity:0.8; font-size: 9px; line-height: 1.2;">
+              &middot; Automated lead qualification<br>
+              &middot; Intake-to-proposal flows<br>
+              &middot; FAQ assistant systems<br>
+              &middot; Team workflows
+            </div>
+          </div>
+        </div>
+        
+        <!-- Output Card -->
+        <div class="assembly-card launch-card" style="left: 25%; top: 93.3%;">
+          <span class="mono-tag">[ OUTPUT ]</span>
+          <b>Launch Ready</b>
+          <div class="output-preview">System is online</div>
+          <span class="stamp-shipped">SHIPPED</span>
+        </div>
+      </div>
+      <p class="rig-hint" style="margin-top: 10px;">Hover a station to view deliverables. Click to see details below.</p>
+    </div>
+  </div>
+
+  <!-- conveyor -->
+  <div class="belt" aria-hidden="true">
+    <div class="belt-track" id="belt">
+      <span>Design systems</span><span>WordPress websites</span><span>48-hour landing pages</span><span>Meta Ads</span><span>Google Ads</span><span>LinkedIn growth</span><span>SEO + AEO</span><span>Email flows</span><span>AI quote intake</span><span>Proposal support</span><span>Sales collateral</span><span>Packaging</span><span>Catalogs</span><span>Production artwork</span><span>Vector redraws</span><span>Virtual proofs</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S2 AEO SPEC SHEET ============ -->
+<section class="spec" style="position: relative; overflow: hidden;">
+  <div class="reg-mark" style="top: -20px; right: 40px;">
+    <svg viewBox="0 0 100 100" fill="none" stroke="rgba(15,26,112,0.12)" stroke-width="1">
+      <circle cx="50" cy="50" r="40" stroke-dasharray="4 3"/>
+      <circle cx="50" cy="50" r="25"/>
+      <line x1="50" y1="5" x2="50" y2="95"/>
+      <line x1="5" y1="50" x2="95" y2="50"/>
+    </svg>
+  </div>
+  <div class="reg-mark" style="bottom: -20px; left: 40px;">
+    <svg viewBox="0 0 100 100" fill="none" stroke="rgba(15,26,112,0.12)" stroke-width="1">
+      <circle cx="50" cy="50" r="40" stroke-dasharray="4 3"/>
+      <circle cx="50" cy="50" r="25"/>
+      <line x1="50" y1="5" x2="50" y2="95"/>
+      <line x1="5" y1="50" x2="95" y2="50"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="spec-card regmarks rv"><span class="rm"></span>
+      <span class="spec-no">Spec no. 01 / What we do / Short answer</span>
+      <p><strong>Spectrum Infinite helps businesses move from idea to market faster with design, website development, digital marketing, and practical AI systems.</strong> The work includes production-ready design assets, WordPress websites, landing pages, Meta and Google Ads, LinkedIn growth, SEO and AEO, email marketing, and AI tools that support lead intake, proposals, and follow-up. This helps businesses launch faster and respond to buyers sooner without hiring a large internal team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3 DIAGNOSTIC ============ -->
+<section class="diag" id="diag">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> The diagnostic</div>
+    <h2 class="rv">Where is it stuck?</h2>
+    <p class="lede rv">You don't have a creativity problem. You have a bottleneck problem. Pick yours. We'll show you exactly what we'd fix.</p>
+
+    <div class="d-row rv" style="--acc:var(--c1)">
+      <button class="d-head" aria-expanded="false">
+        <div class="diag-circle-num">
+          <svg class="dial-ring" viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="16" fill="none" stroke="rgba(15,26,112,0.08)" stroke-width="1.5"/>
+            <circle class="ring-active" cx="18" cy="18" r="16" fill="none" stroke="var(--acc)" stroke-width="2"/>
+          </svg>
+          <span class="num">01</span>
+        </div>
+        <span class="t">The creative work is stuck</span>
+        <span class="ind">+</span>
+      </button>
+      <div class="d-body">
+        <div class="d-inner">
+          <span></span>
+          <div class="diag-split">
+            <div class="diag-text">
+              <p class="pain">"The order, launch, campaign, or sales push is waiting on creative work. Maybe it is a supplier-ready file. Maybe it is packaging, a sales sheet, ad creative, or a product mockup. Either way, the work cannot move until the creative is ready."</p>
+              <p class="fix">We create and clean up the design assets businesses need to sell, print, promote, launch, and move faster. Production artwork is still part of our core. We clean, redraw, prep, and deliver files that suppliers can actually use, but it is one part of a bigger system that helps businesses get to market faster.</p>
+              <div class="d-chips">
+                <span>Production art</span>
+                <span>Brand assets</span>
+                <span>Ad creative</span>
+                <span>Packaging</span>
+                <span>Sales sheets</span>
+                <span>Same-day prep</span>
+              </div>
+              <a class="btn btn-navy" href="/creative-design/">Fix my design bottleneck &rarr;</a>
+            </div>
+            <div class="diag-visual">
+              <div class="rig">
+                <div class="rig-frame" id="rig">
+                  <!-- BEFORE: the client file (blurry raster on transparency checker) -->
+                  <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation="2.6"/></filter>
+                    </defs>
+                    <g filter="url(#rough)" opacity=".8">
+                      <path d="M280 78 L318 168 L414 176 L342 240 L364 334 L280 286 L196 334 L218 240 L146 176 L242 168 Z" fill="#8a93c9"/>
+                      <circle cx="280" cy="205" r="46" fill="#6f79b5"/>
+                    </g>
+                    <text x="280" y="382" text-anchor="middle" font-family="monospace" font-size="13" fill="#9aa3d8">client-logo-FINAL-v3 (2).jpg &middot; 72dpi &middot; 41kb</text>
+                  </svg>
+                  <!-- AFTER: production-ready vector with spec annotations -->
+                  <div class="after-layer">
+                    <svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="sg" x1="0" y1="0" x2="560" y2="0" gradientUnits="userSpaceOnUse">
+                          <stop offset="0" stop-color="#f5a623"/><stop offset=".34" stop-color="#e6399b"/>
+                          <stop offset=".67" stop-color="#7b5cff"/><stop offset="1" stop-color="#25c4e8"/>
+                        </linearGradient>
+                      </defs>
+                      <!-- bleed frame -->
+                      <rect x="26" y="26" width="508" height="330" fill="none" stroke="#e6399b" stroke-width="1.2" stroke-dasharray="6 5"/>
+                      <text x="34" y="20" font-family="monospace" font-size="11" fill="#e6399b">BLEED 0.25"</text>
+                      <!-- clean mark -->
+                      <path d="M280 78 L318 168 L414 176 L342 240 L364 334 L280 286 L196 334 L218 240 L146 176 L242 168 Z" fill="#0f1a70"/>
+                      <circle cx="280" cy="205" r="46" fill="none" stroke="url(#sg)" stroke-width="9"/>
+                      <!-- anchor points -->
+                      <g fill="#fff" stroke="#25c4e8" stroke-width="1.6">
+                        <rect x="275" y="73" width="10" height="10"/><rect x="409" y="171" width="10" height="10"/>
+                        <rect x="359" y="329" width="10" height="10"/><rect x="191" y="329" width="10" height="10"/>
+                        <rect x="141" y="171" width="10" height="10"/>
+                      </g>
+                      <!-- dimension line -->
+                      <line x1="146" y1="368" x2="414" y2="368" stroke="#0f1a70" stroke-width="1.2"/>
+                      <line x1="146" y1="362" x2="146" y2="374" stroke="#0f1a70" stroke-width="1.2"/>
+                      <line x1="414" y1="362" x2="414" y2="374" stroke="#0f1a70" stroke-width="1.2"/>
+                      <text x="280" y="384" text-anchor="middle" font-family="monospace" font-size="12" fill="#0f1a70">3.75" IMPRINT &middot; VECTOR &middot; OUTLINED</text>
+                      <!-- PMS chips -->
+                      <g font-family="monospace" font-size="10.5" fill="#252728">
+                        <rect x="452" y="60" width="20" height="20" fill="#0f1a70"/><text x="452" y="94">PMS 2748C</text>
+                        <rect x="452" y="110" width="20" height="20" fill="#e6399b"/><text x="452" y="144">PMS 219C</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <span class="tag before">Before: client file</span>
+                  <span class="tag after">After: vector file</span>
+                  <div class="divider" aria-hidden="true"></div>
+                  <input type="range" id="rigRange" min="0" max="100" value="50" aria-label="Drag to compare the client file with the production-ready artwork">
+                </div>
+                <p class="rig-hint" style="margin-top: 8px; color: rgba(15,26,112,0.65);">Drag the slider to test vector transformation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-row rv" style="--acc:var(--c4)">
+      <button class="d-head" aria-expanded="false">
+        <div class="diag-circle-num">
+          <svg class="dial-ring" viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="16" fill="none" stroke="rgba(15,26,112,0.08)" stroke-width="1.5"/>
+            <circle class="ring-active" cx="18" cy="18" r="16" fill="none" stroke="var(--acc)" stroke-width="2"/>
+          </svg>
+          <span class="num">02</span>
+        </div>
+        <span class="t">The website isn't converting</span>
+        <span class="ind">+</span>
+      </button>
+      <div class="d-body"><div class="d-inner"><span></span><div>
+        <p class="pain">"The site looks fine. Buyers still call to ask what we do, or worse, they don't."</p>
+        <p class="fix">A website should answer the buyer's questions before your sales team has to. We build and rebuild business websites, WordPress and Shopify, with clear messaging, quote forms people finish, and structure that ranks in Google and gets cited by AI search. One client's quote submissions doubled in the first month.</p>
+        <div class="d-chips"><span>WordPress</span><span>Shopify</span><span>Landing pages</span><span>48-hour pages</span><span>SEO + AEO structure</span></div>
+        <a class="btn btn-navy" href="/website-development-services/">Fix my website bottleneck &rarr;</a>
+      </div></div></div>
+    </div>
+
+    <div class="d-row rv" style="--acc:var(--c2)">
+      <button class="d-head" aria-expanded="false">
+        <div class="diag-circle-num">
+          <svg class="dial-ring" viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="16" fill="none" stroke="rgba(15,26,112,0.08)" stroke-width="1.5"/>
+            <circle class="ring-active" cx="18" cy="18" r="16" fill="none" stroke="var(--acc)" stroke-width="2"/>
+          </svg>
+          <span class="num">03</span>
+        </div>
+        <span class="t">The ads leak money</span>
+        <span class="ind">+</span>
+      </button>
+      <div class="d-body"><div class="d-inner"><span></span><div>
+        <p class="pain">"We get clicks. Then nothing. The budget disappears and nobody can say where."</p>
+        <p class="fix">Ads fail in the gaps: good ads on a weak page, clicks with no follow-up. We run Meta and Google Ads with the creative, the landing page and the email follow-up built as one system, tested weekly, reported in plain language. A supplement client went from barely profitable to 2.8x ROAS in 60 days.</p>
+        <div class="d-chips"><span>Meta Ads</span><span>Google Ads</span><span>Ad creative testing</span><span>Email follow-up</span><span>LinkedIn</span></div>
+        <a class="btn btn-navy" href="/google-ads-management/">Fix my marketing bottleneck &rarr;</a>
+      </div></div></div>
+    </div>
+
+    <div class="d-row rv" style="--acc:var(--c3)">
+      <button class="d-head" aria-expanded="false">
+        <div class="diag-circle-num">
+          <svg class="dial-ring" viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="16" fill="none" stroke="rgba(15,26,112,0.08)" stroke-width="1.5"/>
+            <circle class="ring-active" cx="18" cy="18" r="16" fill="none" stroke="var(--acc)" stroke-width="2"/>
+          </svg>
+          <span class="num">04</span>
+        </div>
+        <span class="t">Sales is drowning in repeat work</span>
+        <span class="ind">+</span>
+      </button>
+      <div class="d-body"><div class="d-inner"><span></span><div>
+        <p class="pain">"Every quote means chasing details, retyping answers, rebuilding the same proposal."</p>
+        <p class="fix">We build practical AI systems that eat the busywork: intake forms that ask what a rep would ask, leads scored and routed in minutes, proposals drafted from the intake, follow-up that never forgets. Human judgment stays in the loop. No AI theater.</p>
+        <div class="d-chips"><span>AI quote intake</span><span>Lead qualification</span><span>Form-to-proposal</span><span>Content systems</span></div>
+        <a class="btn btn-navy" href="/contact-us/">Fix my sales bottleneck &rarr;</a>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S4 PROOF WALL ============ -->
+<section class="wall" id="wall">
+  <div class="wrap">
+    <div class="sec-tag"><b>/03</b> The job log</div>
+    <h2 class="rv">Work that shipped. Deadlines that held.</h2>
+    <p class="lede rv">A slice of the job log. Real work types, real outcomes, no stock-photo theater. Swipe through.</p>
+  </div>
+  <div class="wrap">
+    <div class="rail" id="rail">
+      <div class="job stamp-watch"><span class="no">Job / Landing Page</span><h3>48h offer page launch</h3><span class="ind-tag">Supplement Brand</span><p>Designed, coded, and launched an offer-specific page in 2 days. Traffic ready.</p><span class="stamp">48h ship</span></div>
+      <div class="job stamp-watch"><span class="no">Job / Website</span><h3>Quote-focused rebuild</h3><span class="ind-tag">Custom Apparel Company</span><p>Process-first website rebuild. Quote form submissions doubled in the first month.</p><span class="stamp">2x forms</span></div>
+      <div class="job stamp-watch"><span class="no">Job / Marketing</span><h3>Meta Ads creative testing</h3><span class="ind-tag">E-Commerce Brand</span><p>Angles rewritten, creatives tested weekly, winners scaled carefully.</p><span class="stamp">2.8x ROAS</span></div>
+      <div class="job stamp-watch"><span class="no">Job / AI System</span><h3>Quote intake workflow</h3><span class="ind-tag">Service Business</span><p>Leads scored and routed in minutes instead of a shared inbox.</p><span class="stamp">Live</span></div>
+      <div class="job stamp-watch"><span class="no">Job / Design</span><h3>Same-day prep &amp; cleanup</h3><span class="ind-tag">Promotional Products Distributor</span><p>Turned screenshots and napkin sketches into supplier-ready vectors, same day.</p><span class="stamp">Same day</span></div>
+      <div class="job stamp-watch"><span class="no">Job / Design</span><h3>Catalog &amp; package layouts</h3><span class="ind-tag">Apparel &amp; Print Brand</span><p>Press-ready catalog and packaging layouts with exact bleed setup.</p><span class="stamp">Approved</span></div>
+    </div>
+    <p class="rail-hint">Drag or scroll sideways &rarr; &middot; Full portfolio available on request while the gallery page is built</p>
+  </div>
+
+  <!-- numbers band overlapping into next section -->
+  <div class="wrap">
+    <div class="num-band rv" id="numbers">
+      <div class="n"><b><span data-count="16">0</span>+</b><span>Years of production experience</span></div>
+      <div class="n"><b><span data-count="1000">0</span>+</b><span>Businesses served</span></div>
+      <div class="n"><b><em>48</em>h</b><span>Landing page turnaround</span></div>
+      <div class="n"><b><span data-count="4">0</span></b><span>Regions: US / EU / IN / UAE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S5 SYSTEM ============ -->
+<section class="system" style="position: relative; overflow: hidden;">
+  <div class="reg-mark" style="top: 20px; right: -20px; width: 140px; height: 140px; opacity: 0.05;">
+    <svg viewBox="0 0 100 100" fill="none" stroke="rgba(15,26,112,0.15)" stroke-width="0.8">
+      <circle cx="50" cy="50" r="40" stroke-dasharray="2 3"/>
+      <circle cx="50" cy="50" r="30"/>
+      <circle cx="50" cy="50" r="12"/>
+      <line x1="50" y1="2" x2="50" y2="98"/>
+      <line x1="2" y1="50" x2="98" y2="50"/>
+    </svg>
+  </div>
+  <div class="wrap grid">
+    <div>
+      <div class="sec-tag"><b>/04</b> Why it works</div>
+      <h2 class="rv">Not a service menu. One connected system.</h2>
+      <div class="sys-points rv">
+        <div class="pt"><i>A.</i><div><b>We've sat on your side of the deadline</b><p>16 years of production work means we know what a rejected file costs, what a slow proof does to an order, and why "we'll get back to you" loses deals.</p></div></div>
+        <div class="pt"><i>B.</i><div><b>Human judgment, AI speed</b><p>Experienced designers and developers, supported by AI-assisted workflows. You get the speed without the sloppiness.</p></div></div>
+        <div class="pt"><i>C.</i><div><b>One partner across the whole path</b><p>The artwork, the page it sells on, the ads that drive traffic, and the system that follows up. Fewer handoffs, fewer things lost between vendors.</p></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="stackv2 rv">
+        <div class="layer">Strategy <span>Layer 01</span></div>
+        <div class="layer">Copy and design <span>Layer 02</span></div>
+        <div class="layer">Website and landing pages <span>Layer 03</span></div>
+        <div class="layer">Traffic and campaigns <span>Layer 04</span></div>
+        <div class="layer">Follow-up and email <span>Layer 05</span></div>
+        <div class="layer">AI systems and automation <span>Layer 06</span></div>
+        <p class="cap">Every layer connects to the next. That's why the work compounds instead of scattering across vendors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S6 APPROVALS + INDUSTRIES ============ -->
+<section class="approvals" id="approvals">
+  <div class="wrap">
+    <div class="sec-tag"><b>/05</b> Signed off</div>
+    <h2 class="rv" style="color:var(--navy);font-size:clamp(30px,4vw,50px)">Approvals from people with deadlines.</h2>
+    <div class="a-grid rv">
+      <div class="a-card stamp-watch"><span class="stamp">Approved</span><p class="q">"Our old site was a glorified business card. Spectrum turned it into a sales tool. Clients can actually find what they need without calling us."</p><span class="who">Promotional products distributor, US</span></div>
+      <div class="a-card stamp-watch"><span class="stamp">Repeat client</span><p class="q">"They built us a site that shows how our process works. Quote form submissions doubled in the first month."</p><span class="who">Custom apparel company</span></div>
+      <div class="a-card stamp-watch"><span class="stamp">Scaled</span><p class="q">"They rewrote our angles, tested creatives weekly, and scaled the winners. In 60 days we went from barely profitable to 2.8x ROAS."</p><span class="who">Supplement brand, Meta Ads client</span></div>
+    </div>
+    <div class="ind-ribbon rv">
+      <span class="lbl">Built for:</span>
+      <span class="chip">Promo distributors</span>
+      <span class="chip">Print shops</span>
+      <span class="chip">Apparel decorators</span>
+      <span class="chip">Healthcare</span>
+      <span class="chip">Supplement brands</span>
+      <span class="chip">E-commerce</span>
+      <span class="chip">Agencies (white-label)</span>
+      <span class="chip">Startups</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7 PROCESS + FAQ ============ -->
+<section class="line">
+  <div class="wrap">
+    <div class="sec-tag"><b>/06</b> The line</div>
+    <h2 class="rv">Three stations. No pitch deck.</h2>
+    <div class="track" id="track">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="station" data-n="01"><b>Book a call</b><p>15 minutes. Tell us what's slowing you down. No pitch, no pressure, just answers.</p></div>
+      <div class="station" data-n="02"><b>Get a plan</b><p>What we'll do, how long it takes, what it costs. In writing, before any work starts.</p></div>
+      <div class="station" data-n="03"><b>Watch things move</b><p>We work, you get updates without chasing, and problems start disappearing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-tag"><b>/07</b> Questions</div>
+    <h2 class="rv" style="color:var(--navy);font-size:clamp(30px,4vw,50px)">Answers before you ask.</h2>
+    <div class="faq-list rv">
+      <details class="fq"><summary><span class="qn">Q.01</span>What does Spectrum Infinite do?</summary><div class="a">We provide design, website development, digital marketing and AI systems for businesses that need dependable execution without building large internal teams. Core specialties include production artwork, business websites, paid ads and AI-assisted sales tools.</div></details>
+      <details class="fq"><summary><span class="qn">Q.02</span>Who do you work with?</summary><div class="a">Mostly promotional product distributors, print shops, custom apparel businesses, healthcare practices, supplement brands, startups and agencies, in the US, Europe, India and the UAE.</div></details>
+      <details class="fq"><summary><span class="qn">Q.03</span>Do you replace our internal team or work with them?</summary><div class="a">Both. Some clients use us as their full creative and marketing arm. Others plug us in for overflow, specific skills, or white-label production behind their own brand.</div></details>
+      <details class="fq"><summary><span class="qn">Q.04</span>How fast can you turn work around?</summary><div class="a">Production artwork is often same-day. Landing pages can ship in 48 hours. Websites and campaigns get a clear timeline in the proposal before we start.</div></details>
+      <details class="fq"><summary><span class="qn">Q.05</span>Do you build websites on WordPress?</summary><div class="a">Yes. We build and support WordPress websites, landing pages, and service pages. We can also work with Shopify when the project needs e-commerce support.</div></details>
+      <details class="fq"><summary><span class="qn">Q.06</span>What kind of AI systems do you build?</summary><div class="a">We build practical AI-assisted systems for lead intake, proposal support, content workflows, FAQ responses, follow-up, and internal sales support. The goal is to reduce repeat work, not add another tool nobody uses.</div></details>
+      <details class="fq"><summary><span class="qn">Q.07</span>What does it cost?</summary><div class="a">It depends on scope, and we'll tell you before we start, not after. Every project begins with a written plan that includes timeline and cost. No hidden fees.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S8 INTAKE ============ -->
+<section class="intake" id="intake">
+  <div class="wrap intake-grid">
+    <div>
+      <div class="sec-tag" style="color:var(--ice)"><b>/08</b> Start a job</div>
+      <h2 class="rv">Ready to stop waiting on your own vendors?</h2>
+      <p class="sub rv">Open a ticket or book a 15-minute call. We'll map what's actually broken and the fastest way to fix it. No pitch deck, no pressure.</p>
+      <p class="phone rv">Prefer a human right away? <a href="tel:+17329174133">+1-732-917-4133</a><br>team@spectruminfinite.com &middot; Replies within 24 hours, usually much faster.</p>
+    </div>
+    <!-- NOTE FOR BUILD: wire this form to the site's form handler / CRM. Fields chosen to qualify without friction. -->
+    <form class="iticket rv" action="/contact-us/" method="get">
+      <div class="it-head"><b>New job ticket</b><span>No commitment</span></div>
+      <label for="f1">What's stuck?</label>
+      <select id="f1" name="topic">
+        <option>Artwork or design files</option>
+        <option>Website or landing page</option>
+        <option>Ads and marketing</option>
+        <option>Sales busywork / AI systems</option>
+        <option>Not sure yet</option>
+      </select>
+      <label for="f2">Your email</label>
+      <input id="f2" name="email" type="email" placeholder="you@company.com" required>
+      <label for="f3">When do you need it?</label>
+      <select id="f3" name="deadline">
+        <option>This week</option>
+        <option>This month</option>
+        <option>Just planning</option>
+      </select>
+      <button class="btn btn-red" type="submit">Open the ticket &rarr;</button>
+      <p class="note">A real person reads this within the hour, most days.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap row">
+    <a class="logo" href="#intake" style="font-size:17px">Spectrum <b>Infinite</b></a>
+    <div><a href="/#services">Services</a><a href="/about-us/">About</a><a href="/portfolio/">Portfolio</a><a href="/contact-us/">Contact</a></div>
+    <span class="mono" style="font-size:12px;opacity:.7">&copy; 2026 SPECTRUM INFINITE &middot; US / EU / IN / UAE</span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":"https://spectruminfinite.com/#org","name":"Spectrum Infinite","url":"https://spectruminfinite.com/","logo":"https://spectruminfinite.com/wp-content/uploads/2025/12/spectrum_logo.png","description":"Spectrum Infinite is a design, website development, marketing and AI systems partner helping businesses move from idea to market faster.","email":"team@spectruminfinite.com","telephone":"+1-732-917-4133","areaServed":["United States","Europe","India","United Arab Emirates"]},
+    {"@type":"WebSite","@id":"https://spectruminfinite.com/#website","url":"https://spectruminfinite.com/","name":"Spectrum Infinite","publisher":{"@id":"https://spectruminfinite.com/#org"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"What does Spectrum Infinite do?","acceptedAnswer":{"@type":"Answer","text":"Spectrum Infinite provides design, website development, digital marketing and AI systems for businesses that need dependable execution without building large internal teams. Core specialties include production artwork, business websites, paid ads and AI-assisted sales tools."}},
+      {"@type":"Question","name":"Who does Spectrum Infinite work with?","acceptedAnswer":{"@type":"Answer","text":"Mostly promotional product distributors, print shops, custom apparel businesses, healthcare practices, supplement brands, startups and agencies, in the US, Europe, India and the UAE."}},
+      {"@type":"Question","name":"Do you replace our internal team or work with them?","acceptedAnswer":{"@type":"Answer","text":"Both. Some clients use Spectrum Infinite as their full creative and marketing arm. Others plug the team in for overflow, specific skills, or white-label production behind their own brand."}},
+      {"@type":"Question","name":"How fast can you turn work around?","acceptedAnswer":{"@type":"Answer","text":"Production artwork is often same-day. Landing pages can ship in 48 hours. Websites and campaigns get a clear timeline in the proposal before work starts."}},
+      {"@type":"Question","name":"Do you build websites on WordPress?","acceptedAnswer":{"@type":"Answer","text":"Yes. Spectrum Infinite builds and supports WordPress websites, landing pages, and service pages, and can also work with Shopify when a project needs e-commerce support."}},
+      {"@type":"Question","name":"What kind of AI systems do you build?","acceptedAnswer":{"@type":"Answer","text":"Practical AI-assisted systems for lead intake, proposal support, content workflows, FAQ responses, follow-up, and internal sales support. The goal is to reduce repeat work, not add another tool nobody uses."}},
+      {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on scope, and Spectrum Infinite provides the price before work starts. Every project begins with a written plan that includes timeline and cost. No hidden fees."}}
+    ]}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---------- 0) GSAP safety net -------------------------------------------
+     The diagnostic accordion below calls gsap.set()/gsap.to() unconditionally.
+     If the GSAP CDN is unreachable (offline, corporate proxy, ad/script
+     blocker) that threw a TypeError on load and aborted this entire script -
+     which meant the scroll-reveal step never ran and every .rv element stayed
+     at opacity:0, i.e. a visually blank page. This shim stands in for GSAP and
+     applies each tween's end state immediately, so the page renders and the
+     accordion still opens; only the animation is lost. */
+  if (typeof gsap === 'undefined') {
+    window.gsap = (function(){
+      var PX = { maxHeight:1, minHeight:1, width:1, height:1, top:1, left:1, right:1, bottom:1 };
+      var SKIP = { duration:1, ease:1, repeat:1, delay:1, onUpdate:1, onComplete:1, stagger:1, yoyo:1 };
+      function apply(target, vars){
+        vars = vars || {};
+        var els;
+        if (typeof target === 'string') els = document.querySelectorAll(target);
+        else if (target && target.nodeType) els = [target];
+        else if (target && typeof target.length === 'number') els = target;
+        else els = null;
+        if (!els) {                       /* plain-object tween (stat counters) */
+          if (target) for (var p in vars) if (!SKIP[p]) target[p] = vars[p];
+          if (typeof vars.onUpdate === 'function') vars.onUpdate();
+          return api;
+        }
+        Array.prototype.forEach.call(els, function(el){
+          for (var k in vars){
+            if (SKIP[k] || k === 'rotation' || k === 'scale') continue;  /* decorative */
+            var v = vars[k];
+            if (k === 'strokeDashoffset') { el.style.strokeDashoffset = v; continue; }
+            el.style[k] = (typeof v === 'number' && PX[k]) ? v + 'px' : v;
+          }
+          if (typeof vars.onUpdate === 'function') vars.onUpdate();
+        });
+        return api;
+      }
+      var api = { set: apply, to: apply, from: apply, fromTo: function(t,a,b){ return apply(t,b); },
+                  pause: function(){ return api; }, play: function(){ return api; },
+                  kill: function(){ return api; } };
+      return api;
+    })();
+  }
+
+
+  /* duplicate the conveyor content for a seamless loop */
+  var belt = document.getElementById('belt');
+  if (belt) belt.innerHTML += belt.innerHTML;
+
+  /* before/after rig comparison slider */
+  var rig = document.getElementById('rig'), range = document.getElementById('rigRange');
+  if (rig && range) {
+    var set = function(v){ rig.style.setProperty('--cut', v + '%'); };
+    set(range.value);
+    range.addEventListener('input', function(){ set(range.value); });
+  }
+
+  /* GSAP Background spins for registration marks */
+  if (!rm && typeof gsap !== 'undefined') {
+    gsap.to(".reg-mark svg", { rotation: 360, duration: 30, repeat: -1, ease: "none" });
+  }
+
+  /* diagnostic accordion driven by GSAP */
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.d-row'));
+  rows.forEach(function(row){
+    var head = row.querySelector('.d-head'), body = row.querySelector('.d-body');
+    var ringActive = row.querySelector('.ring-active');
+    var dialRing = row.querySelector('.dial-ring');
+    
+    // Set initial layout values
+    gsap.set(body, { maxHeight: 0, overflow: "hidden" });
+    if (ringActive) gsap.set(ringActive, { strokeDashoffset: 100 });
+    if (dialRing) gsap.set(dialRing, { rotation: -90 });
+
+    head.addEventListener('click', function(){
+      var isOpen = row.classList.contains('open');
+      
+      // Close other rows
+      rows.forEach(function(r){
+        r.classList.remove('open');
+        r.querySelector('.d-head').setAttribute('aria-expanded','false');
+        gsap.to(r.querySelector('.d-body'), { maxHeight: 0, duration: 0.4, ease: "power2.out" });
+        
+        var otherRing = r.querySelector('.ring-active');
+        var otherDial = r.querySelector('.dial-ring');
+        if (otherRing) gsap.to(otherRing, { strokeDashoffset: 100, duration: 0.4 });
+        if (otherDial) gsap.to(otherDial, { rotation: -90, duration: 0.4 });
+      });
+
+      if (!isOpen) {
+        row.classList.add('open');
+        head.setAttribute('aria-expanded','true');
+        
+        // Dynamic slide down
+        gsap.to(body, { maxHeight: body.scrollHeight + 120, duration: 0.5, ease: "power2.out" });
+        
+        // Active Circular Gauge Sweep
+        if (ringActive) gsap.to(ringActive, { strokeDashoffset: 25, duration: 0.6, ease: "power2.out" });
+        if (dialRing) gsap.to(dialRing, { rotation: 270, duration: 0.6, ease: "power2.out" });
+      }
+    });
+  });
+
+  /* GSAP Circular Assembly Floor logic */
+  var stations = Array.prototype.slice.call(document.querySelectorAll('.station-node'));
+  var launchCard = document.querySelector('.launch-card');
+  var laserWrapper = document.getElementById('laserWrapper');
+  var assemblyTimer = null;
+  var laserTween = null;
+  
+  // Continuous smooth rotation for the laser sweep wrapper
+  if (!rm && laserWrapper && typeof gsap !== 'undefined') {
+    laserTween = gsap.to(laserWrapper, { rotation: 360, duration: 10.8, repeat: -1, ease: "none" });
+  }
+
+  function activateStation(index) {
+    stations.forEach(function(st, idx) {
+      if (idx === index) {
+        st.setAttribute('data-active', 'true');
+        if (!rm && typeof gsap !== 'undefined') {
+          gsap.to(st, { scale: 1.08, zIndex: 12, duration: 0.3, ease: "power2.out" });
+        }
+      } else {
+        st.removeAttribute('data-active');
+        if (!rm && typeof gsap !== 'undefined') {
+          gsap.to(st, { scale: 1, zIndex: 3, duration: 0.3, ease: "power2.out" });
+        }
+      }
+    });
+    
+    if (index === stations.length) {
+      if (launchCard) {
+        launchCard.setAttribute('data-shipped', 'true');
+        if (!rm && typeof gsap !== 'undefined') {
+          gsap.to(launchCard, { scale: 1.08, duration: 0.3, ease: "power2.out" });
+        }
+      }
+    } else {
+      if (launchCard) {
+        launchCard.removeAttribute('data-shipped');
+        if (!rm && typeof gsap !== 'undefined') {
+          gsap.to(launchCard, { scale: 1, duration: 0.3, ease: "power2.out" });
+        }
+      }
+    }
+  }
+
+  function startAssemblySequence() {
+    if (rm) {
+      stations.forEach(function(st) { st.setAttribute('data-active', 'true'); });
+      if (launchCard) launchCard.setAttribute('data-shipped', 'true');
+      return;
+    }
+    
+    var step = 0;
+    activateStation(-1);
+    
+    function nextStep() {
+      if (step <= stations.length) {
+        activateStation(step);
+        step++;
+        assemblyTimer = setTimeout(nextStep, 1800);
+      } else {
+        assemblyTimer = setTimeout(startAssemblySequence, 6000);
+      }
+    }
+    
+    nextStep();
+  }
+
+  stations.forEach(function(st, idx) {
+    st.addEventListener('mouseenter', function() {
+      if (assemblyTimer) clearTimeout(assemblyTimer);
+      if (laserTween) laserTween.pause();
+      activateStation(idx);
+    });
+    st.addEventListener('mouseleave', function() {
+      if (laserTween && !rm) laserTween.play();
+      assemblyTimer = setTimeout(startAssemblySequence, 2000);
+    });
+    st.addEventListener('click', function() {
+      var diagSection = document.getElementById('diag');
+      if (diagSection) {
+        diagSection.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function() {
+          var targetRow = rows[idx];
+          if (targetRow) {
+            var head = targetRow.querySelector('.d-head');
+            var isOpen = targetRow.classList.contains('open');
+            if (!isOpen) {
+              head.click();
+            }
+          }
+        }, 600);
+      }
+    });
+  });
+
+  startAssemblySequence();
+
+  /* GSAP Stats Counter tween */
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (rm) { el.textContent = target; return; }
+    if (typeof gsap === 'undefined') { el.textContent = target; return; }
+    
+    var obj = { val: 0 };
+    gsap.to(obj, {
+      val: target,
+      duration: 1.4,
+      ease: "power2.out",
+      onUpdate: function() {
+        var suffix = el.getAttribute('data-suffix') || '';
+        el.textContent = Math.floor(obj.val) + suffix;
+      }
+    });
+  }
+
+  /* IntersectionObserver for viewport triggers */
+  var watch = document.querySelectorAll('.rv, .stamp-watch, #track, #numbers');
+  if (rm || !('IntersectionObserver' in window)) {
+    watch.forEach(function(el){
+      el.classList.add('on','stamped');
+      if (el.id === 'track') el.classList.add('go');
+    });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var suffix = el.getAttribute('data-suffix') || '';
+      el.textContent = el.getAttribute('data-count') + suffix;
+    });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        el.classList.add('on');
+        if (el.classList.contains('stamp-watch')) {
+          setTimeout(function(){ el.classList.add('stamped'); }, 250 + Math.random() * 350);
+        }
+        if (el.id === 'track') el.classList.add('go');
+        if (el.id === 'numbers' || el.closest && el.id === 'numbers') {
+          el.querySelectorAll('[data-count]').forEach(countUp);
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.25 });
+    watch.forEach(function(el){ io.observe(el); });
+    /* hero stat counters run on load since they're above the fold */
+    document.querySelectorAll('.hero [data-count]').forEach(countUp);
+  }
+})();
+</script>
+<script>
+/* Ambient hero video loader. Enhancement only: skipped on mobile, reduced motion,
+   or if the asset is missing. Pauses off-screen. */
+(function(){
+  var v = document.getElementById('heroVideo');
+  var hero = document.querySelector('.hero');
+  if (!v || !hero) return;
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm || window.innerWidth < 980) { v.remove(); return; }
+  v.addEventListener('error', function(){ hero.classList.remove('video-on'); if (v.parentNode) v.remove(); }, true);
+  var started = false;
+  function start(){
+    if (started) return; started = true;
+    v.preload = 'auto';
+    v.play().then(function(){ hero.classList.add('video-on'); })
+            .catch(function(){ if (v.parentNode) v.remove(); });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { start(); if (started) v.play().catch(function(){}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.05 }).observe(hero);
+  } else { start(); }
+})();
+</script>
+</body>
+</html>

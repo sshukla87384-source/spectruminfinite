@@ -1,0 +1,75 @@
+<%- include('../partials/head') %>
+<body>
+<%- include('../partials/header') %>
+<main id="main" style="--acc:<%= i.accent %>">
+
+<section class="ip-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <a href="/industries">Industries</a> <span>/</span> <%= i.nav %>
+    </nav>
+    <div class="sec-tag"><b>/01</b> Industry</div>
+    <h1><%= i.h1 %></h1>
+    <p class="lede"><%= i.lede %></p>
+    <div class="ctas"><a class="btn btn-red" href="#start">Send us a job &rarr;</a></div>
+  </div>
+</section>
+
+<section class="section pain">
+  <div class="wrap">
+    <div class="sec-tag"><b>/02</b> Sound familiar</div>
+    <h2 class="rv">Four things we hear every week</h2>
+    <div class="truths rv">
+      <% i.truths.forEach(function (t) { %><p class="truth"><%= t %></p><% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section deliver">
+  <div class="wrap">
+    <div class="sec-tag"><b>/03</b> What we do about it</div>
+    <h2 class="rv">Where we plug in</h2>
+    <div class="del-grid rv">
+      <% i.weDo.forEach(function (w) { %>
+        <a class="del-card link" href="<%= w[2] %>">
+          <h3><%= w[0] %></h3>
+          <p><%= w[1] %></p>
+          <span class="svc-go">More &rarr;</span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section faq">
+  <div class="wrap">
+    <div class="sec-tag"><b>/04</b> Questions</div>
+    <h2 class="rv">Specific to your setup</h2>
+    <div class="fq-list rv">
+      <% i.faqs.forEach(function (f, idx) { %>
+        <details class="fq"<%= idx === 0 ? ' open' : '' %>>
+          <summary><span class="qn">Q.0<%= idx + 1 %></span><%= f[0] %></summary>
+          <div class="a"><%= f[1] %></div>
+        </details>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<section class="section related">
+  <div class="wrap">
+    <div class="ribbon">
+      <span class="lbl">Other industries:</span>
+      <% others.forEach(function (o) { %><a href="/industries/<%= o.slug %>"><%= o.nav %></a><% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/intake') %>
+</main>
+<script type="application/ld+json">
+<%- JSON.stringify({ '@context':'https://schema.org', '@type':'FAQPage',
+  mainEntity: i.faqs.map(f => ({ '@type':'Question', name:f[0],
+    acceptedAnswer:{ '@type':'Answer', text:f[1] } })) }) %>
+</script>
+<%- include('../partials/footer') %>
