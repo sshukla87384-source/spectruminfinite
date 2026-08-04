@@ -87,7 +87,7 @@
         <a class="svc-card" href="/services/<%= s.slug %>" style="--acc:<%= s.accent %>">
           <span class="svc-eyebrow"><%= s.eyebrow %></span>
           <h3><%= s.nav %></h3>
-          <p><%= s.lede.split('.')[0] %>.</p>
+          <p><%= firstSentence(s.lede) %></p>
           <span class="svc-go">Read more &rarr;</span>
         </a>
       <% }); %>
@@ -105,7 +105,7 @@
       <% industries.forEach(function (i) { %>
         <a class="ind-tile" href="/industries/<%= i.slug %>" style="--acc:<%= i.accent %>">
           <b><%= i.nav %></b>
-          <p><%= i.lede.split('.')[0] %>.</p>
+          <p><%= firstSentence(i.lede) %></p>
           <span class="svc-go">See how &rarr;</span>
         </a>
       <% }); %>
@@ -121,7 +121,7 @@
     <div class="w-grid rv">
       <% work.forEach(function (w) { %>
         <a class="w-card" href="/work/<%= w.slug %>" style="--acc:<%= w.accent %>">
-          <span class="w-thumb" aria-hidden="true"></span>
+          <% if (w.heroImage) { %><span class="w-thumb" style="background-image:url('/uploads/<%= w.heroImage %>')"></span><% } else { %><span class="w-thumb w-thumb-blank" aria-hidden="true"></span><% } %>
           <span class="w-cat"><%= w.category %></span>
           <h3><%= w.title %></h3>
           <p><%= w.bottleneck %></p>
@@ -200,7 +200,7 @@
 </main>
 
 <script type="application/ld+json">
-<%- JSON.stringify({
+<%- jsonLd({
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', '@id': '#org', name: brand.name, description: brand.positioning,

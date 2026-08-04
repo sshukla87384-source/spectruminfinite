@@ -1,0 +1,53 @@
+<div class="app">
+  <aside class="side">
+    <a class="side-logo" href="/<%= area %>">
+      <img src="/static/img/spectrum-logo.png" alt="<%= brand.name %>" height="26">
+      <span class="side-area"><%= area === 'admin' ? 'Admin' : 'CRM' %></span>
+    </a>
+
+    <nav>
+      <% if (can.admin) { %>
+        <span class="side-group">Website</span>
+        <a href="/admin" class="<%= path === '/admin' ? 'here' : '' %>"><span class="ic">▤</span> Overview</a>
+        <a href="/admin/content/service" class="<%= path.startsWith('/admin/content/service') ? 'here' : '' %>"><span class="ic">◈</span> Services</a>
+        <a href="/admin/content/industry" class="<%= path.startsWith('/admin/content/industry') ? 'here' : '' %>"><span class="ic">◇</span> Industries</a>
+        <a href="/admin/content/work" class="<%= path.startsWith('/admin/content/work') ? 'here' : '' %>"><span class="ic">▣</span> Case studies</a>
+        <a href="/admin/content/post" class="<%= path.startsWith('/admin/content/post') ? 'here' : '' %>"><span class="ic">✎</span> Articles</a>
+        <a href="/admin/media" class="<%= path.startsWith('/admin/media') ? 'here' : '' %>"><span class="ic">▦</span> Media</a>
+        <a href="/admin/settings" class="<%= path.startsWith('/admin/settings') ? 'here' : '' %>"><span class="ic">⚙</span> Settings</a>
+        <a href="/admin/seo" class="<%= path.startsWith('/admin/seo') ? 'here' : '' %>"><span class="ic">◎</span> SEO</a>
+        <a href="/admin/menus" class="<%= path.startsWith('/admin/menus') ? 'here' : '' %>"><span class="ic">☰</span> Navigation</a>
+      <% } %>
+
+      <% if (can.crm) { %>
+        <span class="side-group">Clients</span>
+        <a href="/crm" class="<%= path === '/crm' ? 'here' : '' %>"><span class="ic">▤</span> Dashboard</a>
+        <a href="/crm/leads" class="<%= path.startsWith('/crm/leads') ? 'here' : '' %>"><span class="ic">✉</span> Leads</a>
+        <a href="/crm/tickets" class="<%= path.startsWith('/crm/tickets') ? 'here' : '' %>"><span class="ic">▦</span> Job tickets</a>
+        <% if (can.pipeline) { %>
+          <a href="/crm/pipeline" class="<%= path.startsWith('/crm/pipeline') ? 'here' : '' %>"><span class="ic">◱</span> Pipeline</a>
+        <% } %>
+      <% } %>
+
+      <% if (can.users) { %>
+        <span class="side-group">Account</span>
+        <a href="/admin/users" class="<%= path.startsWith('/admin/users') ? 'here' : '' %>"><span class="ic">◉</span> Team</a>
+      <% } %>
+
+      <span class="side-group">&nbsp;</span>
+      <a href="/" target="_blank" rel="noopener"><span class="ic">↗</span> View website</a>
+    </nav>
+
+    <div class="side-user">
+      <b><%= user.name %></b>
+      <span class="role role-<%= user.role %>"><%= user.role %></span>
+      <form method="post" action="/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="linkbtn" type="submit">Sign out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="main">
+    <% if (flash) { %>
+      <div class="flash <%= flash.kind === 'err' ? 'flash-err' : 'flash-ok' %>"><%= flash.text %></div>
+    <% } %>

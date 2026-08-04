@@ -1,0 +1,232 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<%
+  // `p` is null when creating. Everything below reads through these so the
+  // form works identically for new and existing pages.
+  const b = (p && p.body) || {};
+  const v = (x, d) => (p && p[x] != null ? p[x] : (d != null ? d : ''));
+  const joinPairs = (arr) => (arr || []).map((r) => `${r[0]} | ${r[1]}`).join('\n');
+  const joinTriples = (arr) => (arr || []).map((r) => `${r[0]} | ${r[1]} | ${r[2]}`).join('\n');
+  const joinLines = (arr) => (arr || []).join('\n');
+  const joinGroups = (arr) => (arr || []).map((g) => [g.title, ...(g.items || [])].join(' | ')).join('\n');
+  const readOnly = can.content !== 'write';
+%>
+
+<nav class="back"><a href="/admin/content/<%= type %>">&larr; All <%= meta.plural %></a></nav>
+
+<header class="page-head">
+  <div>
+    <h1><%= p ? 'Edit' : 'New' %> <%= type %></h1>
+    <% if (p) { %>
+      <p class="muted mono sm">
+        <a href="<%= meta.route %>/<%= p.slug %>" target="_blank" rel="noopener"><%= meta.route %>/<%= p.slug %> ↗</a>
+        · updated <%= p.updated_at %>
+      </p>
+    <% } %>
+  </div>
+  <% if (p) { %><span class="pill big <%= p.status === 'published' ? 's-won' : 's-lost' %>"><%= p.status %></span><% } %>
+</header>
+
+<form method="post" action="/admin/content/<%= type %>/<%= p ? p.id : 'new' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="cols">
+    <div>
+      <section class="panel pad">
+        <h2>The page</h2>
+
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required maxlength="255" value="<%= v('title') %>" <%= readOnly ? 'disabled' : '' %>>
+
+        <label for="slug">URL slug <span class="muted">leave blank to generate from the title</span></label>
+        <div class="prefixed">
+          <span class="prefix"><%= meta.route %>/</span>
+          <input id="slug" name="slug" type="text" maxlength="190" value="<%= v('slug') %>" <%= readOnly ? 'disabled' : '' %>>
+        </div>
+
+        <label for="nav_label">Navigation label <span class="muted">short form used in menus</span></label>
+        <input id="nav_label" name="nav_label" type="text" maxlength="190" value="<%= v('nav_label') %>" <%= readOnly ? 'disabled' : '' %>>
+
+        <label for="eyebrow">Eyebrow <span class="muted">small label above the heading</span></label>
+        <input id="eyebrow" name="eyebrow" type="text" maxlength="190" value="<%= v('eyebrow') %>" <%= readOnly ? 'disabled' : '' %>>
+
+        <label for="h1">Headline (H1)</label>
+        <textarea id="h1" name="h1" rows="2" maxlength="500" <%= readOnly ? 'disabled' : '' %>><%= v('h1') %></textarea>
+
+        <label for="lede">Opening paragraph</label>
+        <textarea id="lede" name="lede" rows="4" maxlength="2000" <%= readOnly ? 'disabled' : '' %>><%= v('lede') %></textarea>
+      </section>
+
+      <!-- ===================================================== SERVICE -->
+      <% if (type === 'service') { %>
+        <section class="panel pad">
+          <h2>The problem</h2>
+          <label for="problem_heading">Section heading</label>
+          <input id="problem_heading" name="problem_heading" type="text" value="<%= (b.problem && b.problem.heading) || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="problem_items">Items — one per line, <code>Heading | Explanation</code></label>
+          <textarea id="problem_items" name="problem_items" rows="7" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinPairs(b.problem && b.problem.items) %></textarea>
+        </section>
+
+        <section class="panel pad">
+          <h2>What you get</h2>
+          <label for="deliverables_heading">Section heading</label>
+          <input id="deliverables_heading" name="deliverables_heading" type="text" value="<%= (b.deliverables && b.deliverables.heading) || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="deliverable_groups">Groups — one per line, <code>Group title | item | item | item</code></label>
+          <textarea id="deliverable_groups" name="deliverable_groups" rows="7" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinGroups(b.deliverables && b.deliverables.groups) %></textarea>
+        </section>
+
+        <section class="panel pad">
+          <h2>How it runs</h2>
+          <label for="how_heading">Section heading</label>
+          <input id="how_heading" name="how_heading" type="text" value="<%= (b.how && b.how.heading) || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="how_steps">Steps — one per line, <code>Step title | Explanation</code></label>
+          <textarea id="how_steps" name="how_steps" rows="7" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinPairs(b.how && b.how.steps) %></textarea>
+        </section>
+
+        <section class="panel pad">
+          <h2>Pricing</h2>
+          <label for="pricing_heading">Section heading</label>
+          <input id="pricing_heading" name="pricing_heading" type="text" value="<%= (b.pricing && b.pricing.heading) || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="pricing_unit">Unit label <span class="muted">e.g. "per month", "starting at"</span></label>
+          <input id="pricing_unit" name="pricing_unit" type="text" value="<%= (b.pricing && b.pricing.unit) || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="pricing_note">Note under the heading</label>
+          <textarea id="pricing_note" name="pricing_note" rows="3" <%= readOnly ? 'disabled' : '' %>><%= (b.pricing && b.pricing.note) || '' %></textarea>
+          <label for="pricing_tiers">Tiers <span class="muted">edited as JSON — pricing tables are too structured for a plain textarea</span></label>
+          <textarea id="pricing_tiers" name="pricing_tiers" rows="14" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= JSON.stringify((b.pricing && b.pricing.tiers) || [], null, 2) %></textarea>
+          <p class="hint">Each tier: <code>{"name":"Growth","price":"$997","highlight":true,"items":[["Label","Value"]]}</code>.
+             If this is not valid JSON the previous tiers are kept, so a typo cannot wipe your pricing.</p>
+        </section>
+
+        <section class="panel pad">
+          <h2>FAQ</h2>
+          <label for="faqs">One per line, <code>Question | Answer</code></label>
+          <textarea id="faqs" name="faqs" rows="8" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinPairs(b.faqs) %></textarea>
+        </section>
+      <% } %>
+
+      <!-- ==================================================== INDUSTRY -->
+      <% if (type === 'industry') { %>
+        <section class="panel pad">
+          <h2>Sound familiar</h2>
+          <label for="truths">One statement per line</label>
+          <textarea id="truths" name="truths" rows="6" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinLines(b.truths) %></textarea>
+        </section>
+        <section class="panel pad">
+          <h2>Where we plug in</h2>
+          <label for="we_do">One per line, <code>Title | Description | /link</code></label>
+          <textarea id="we_do" name="we_do" rows="8" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinTriples(b.weDo) %></textarea>
+        </section>
+        <section class="panel pad">
+          <h2>FAQ</h2>
+          <label for="faqs">One per line, <code>Question | Answer</code></label>
+          <textarea id="faqs" name="faqs" rows="6" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinPairs(b.faqs) %></textarea>
+        </section>
+      <% } %>
+
+      <!-- ======================================================== WORK -->
+      <% if (type === 'work') { %>
+        <section class="panel pad">
+          <h2>The job</h2>
+          <div class="grid2 tight">
+            <div><label for="client">Client</label>
+              <input id="client" name="client" type="text" value="<%= b.client || '' %>" <%= readOnly ? 'disabled' : '' %>></div>
+            <div><label for="region">Region</label>
+              <input id="region" name="region" type="text" value="<%= b.region || '' %>" <%= readOnly ? 'disabled' : '' %>></div>
+          </div>
+          <label for="category">Category</label>
+          <input id="category" name="category" type="text" value="<%= b.category || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="bottleneck">What was stuck</label>
+          <textarea id="bottleneck" name="bottleneck" rows="4" <%= readOnly ? 'disabled' : '' %>><%= b.bottleneck || '' %></textarea>
+          <label for="did">What we did</label>
+          <textarea id="did" name="did" rows="5" <%= readOnly ? 'disabled' : '' %>><%= b.did || '' %></textarea>
+          <label for="result">Outcome</label>
+          <textarea id="result" name="result" rows="4" <%= readOnly ? 'disabled' : '' %>><%= b.result || '' %></textarea>
+          <p class="hint">Only claim outcomes you can evidence. An honest "we cannot share numbers"
+             reads better than a figure a prospect suspects you invented.</p>
+          <label for="tags">Tags — one per line</label>
+          <textarea id="tags" name="tags" rows="4" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinLines(b.tags) %></textarea>
+        </section>
+      <% } %>
+
+      <!-- ======================================================== POST -->
+      <% if (type === 'post') { %>
+        <section class="panel pad">
+          <h2>Article</h2>
+          <div class="grid2 tight">
+            <div><label for="date">Publish date</label>
+              <input id="date" name="date" type="date" value="<%= b.date || '' %>" <%= readOnly ? 'disabled' : '' %>></div>
+            <div><label for="reading_time">Reading time (minutes)</label>
+              <input id="reading_time" name="reading_time" type="number" min="1" max="99" value="<%= b.readingTime || 5 %>" <%= readOnly ? 'disabled' : '' %>></div>
+          </div>
+          <label for="category">Category</label>
+          <input id="category" name="category" type="text" value="<%= b.category || '' %>" <%= readOnly ? 'disabled' : '' %>>
+          <label for="sections">Body — one block per line, <code>Subheading | Paragraph</code></label>
+          <p class="hint">Leave the subheading empty for a paragraph with no heading:
+             <code> | Just a paragraph.</code></p>
+          <textarea id="sections" name="sections" rows="16" class="mono-input" <%= readOnly ? 'disabled' : '' %>><%= joinPairs(b.sections) %></textarea>
+        </section>
+      <% } %>
+    </div>
+
+    <!-- ================================================== SIDEBAR -->
+    <div>
+      <section class="panel pad sticky">
+        <h2>Publish</h2>
+        <label for="status">Status</label>
+        <select id="status" name="status" <%= readOnly ? 'disabled' : '' %>>
+          <option value="draft" <%= v('status','draft') === 'draft' ? 'selected' : '' %>>Draft — not on the site</option>
+          <option value="published" <%= v('status') === 'published' ? 'selected' : '' %>>Published — live</option>
+        </select>
+        <label for="sort_order">Order <span class="muted">lower shows first</span></label>
+        <input id="sort_order" name="sort_order" type="number" value="<%= v('sort_order', 0) %>" <%= readOnly ? 'disabled' : '' %>>
+        <% if (!readOnly) { %>
+          <button class="btn btn-red" type="submit">Save<%= p ? '' : ' and continue' %></button>
+        <% } else { %>
+          <p class="muted sm">Your role (<%= user.role %>) has read-only access to content.</p>
+        <% } %>
+      </section>
+
+      <section class="panel pad">
+        <h2>Search appearance</h2>
+        <label for="meta_title">Meta title <span class="muted">aim for under 60 characters</span></label>
+        <input id="meta_title" name="meta_title" type="text" maxlength="255" value="<%= v('meta_title') %>" data-counter="meta_title_count" <%= readOnly ? 'disabled' : '' %>>
+        <p class="hint"><span id="meta_title_count"><%= (v('meta_title') || '').length %></span> characters</p>
+        <label for="meta_desc">Meta description <span class="muted">under 160 characters</span></label>
+        <textarea id="meta_desc" name="meta_desc" rows="4" maxlength="500" data-counter="meta_desc_count" <%= readOnly ? 'disabled' : '' %>><%= v('meta_desc') %></textarea>
+        <p class="hint"><span id="meta_desc_count"><%= (v('meta_desc') || '').length %></span> characters</p>
+      </section>
+
+      <section class="panel pad">
+        <h2>Appearance</h2>
+        <label for="accent">Accent colour</label>
+        <div class="prefixed">
+          <input class="swatch" type="color" value="<%= v('accent','#0f1a70') %>" oninput="document.getElementById('accent').value=this.value" <%= readOnly ? 'disabled' : '' %>>
+          <input id="accent" name="accent" type="text" maxlength="20" value="<%= v('accent') %>" placeholder="#f5a623" <%= readOnly ? 'disabled' : '' %>>
+        </div>
+        <% if (type === 'service') { %>
+          <label for="pillar">Pillar <span class="muted">groups services on the index page</span></label>
+          <select id="pillar" name="pillar" <%= readOnly ? 'disabled' : '' %>>
+            <% ['', 'design', 'web', 'growth', 'presence'].forEach(function (opt) { %>
+              <option value="<%= opt %>" <%= v('pillar') === opt ? 'selected' : '' %>><%= opt || '— none —' %></option>
+            <% }); %>
+          </select>
+        <% } %>
+        <label for="hero_image">Hero image</label>
+        <select id="hero_image" name="hero_image" <%= readOnly ? 'disabled' : '' %>>
+          <option value="">— none —</option>
+          <% media.forEach(function (m) { %>
+            <option value="<%= m.filename %>" <%= v('hero_image') === m.filename ? 'selected' : '' %>><%= m.original_name || m.filename %></option>
+          <% }); %>
+        </select>
+        <% if (v('hero_image')) { %>
+          <img class="thumb-preview" src="/uploads/<%= v('hero_image') %>" alt="Current hero image">
+        <% } %>
+        <p class="hint"><a href="/admin/media">Upload more in Media →</a></p>
+      </section>
+    </div>
+  </div>
+</form>
+
+<%- include('../partials/office-foot') %>

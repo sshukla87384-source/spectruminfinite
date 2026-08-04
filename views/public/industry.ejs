@@ -3,7 +3,7 @@
 <%- include('../partials/header') %>
 <main id="main" style="--acc:<%= i.accent %>">
 
-<section class="ip-hero">
+<section class="ip-hero<%= i.heroImage ? ' has-art' : '' %>">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>/</span> <a href="/industries">Industries</a> <span>/</span> <%= i.nav %>
@@ -13,6 +13,11 @@
     <p class="lede"><%= i.lede %></p>
     <div class="ctas"><a class="btn btn-red" href="#start">Send us a job &rarr;</a></div>
   </div>
+  <% if (i.heroImage) { %>
+    <div class="ip-art" aria-hidden="true">
+      <img src="/uploads/<%= i.heroImage %>" alt="" loading="lazy" decoding="async">
+    </div>
+  <% } %>
 </section>
 
 <section class="section pain">
@@ -68,7 +73,7 @@
 <%- include('../partials/intake') %>
 </main>
 <script type="application/ld+json">
-<%- JSON.stringify({ '@context':'https://schema.org', '@type':'FAQPage',
+<%- jsonLd({ '@context':'https://schema.org', '@type':'FAQPage',
   mainEntity: i.faqs.map(f => ({ '@type':'Question', name:f[0],
     acceptedAnswer:{ '@type':'Answer', text:f[1] } })) }) %>
 </script>

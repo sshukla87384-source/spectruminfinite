@@ -13,13 +13,13 @@ const os = require('os');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'si-html-'));
 process.env.DATA_DIR = TMP;
 process.env.DB_PATH = path.join(TMP, 'test.db');
+process.env.DB_DRIVER = 'sqlite';
+process.env.UPLOAD_DIR = path.join(TMP, 'uploads');
 process.env.SESSION_SECRET = 'test-secret';
 
 const app = require('../server');
-const db = require('../db');
-const { services } = require('../content/services');
-const { industries } = require('../content/industries');
-const { work, posts } = require('../content/work');
+const { seed } = require('../db/seed');
+const M = require('../models');
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
   'link', 'meta', 'source', 'track', 'wbr']);
@@ -75,11 +75,17 @@ function report(url, list) {
 }
 
 (async function main() {
-  db.seed();
+  await seed();
   const server = app.listen(0);
   await new Promise((r) => server.once('listening', r));
   const BASE = `http://127.0.0.1:${server.address().port}`;
 
+  // Routes are derived from the database, so this validates whatever is
+  // actually published rather than a hardcoded list that can go stale.
+  const [services, industries, work, posts] = await Promise.all([
+    M.pages.listPublished('service'), M.pages.listPublished('industry'),
+    M.pages.listPublished('work'), M.pages.listPublished('post'),
+  ]);
   const urls = [
     '/', '/services', '/industries', '/work', '/insights', '/about', '/contact',
     ...services.map((s) => `/services/${s.slug}`),
@@ -88,7 +94,7 @@ function report(url, list) {
     ...posts.map((p) => `/insights/${p.slug}`),
   ];
 
-  const knownRoutes = new Set([...urls, '/crm', '/robots.txt', '/sitemap.xml']);
+  const knownRoutes = new Set([...urls, '/crm', '/admin', '/login', '/robots.txt', '/sitemap.xml']);
   console.log(`\n  Validating ${urls.length} public pages…\n`);
 
   let totalKb = 0;
@@ -113,7 +119,8 @@ function report(url, list) {
     // internal links point at real routes
     const links = [...html.matchAll(/href="(\/[^"#?]*)"/g)].map((x) => x[1]);
     const bad = [...new Set(links)].filter((l) =>
-      !l.startsWith('/static/') && !knownRoutes.has(l) && !l.startsWith('/crm'));
+      !l.startsWith('/static/') && !l.startsWith('/uploads/')
+      && !knownRoutes.has(l) && !l.startsWith('/crm') && !l.startsWith('/admin'));
     if (bad.length) issues.push(`links to unknown routes: ${bad.join(', ')}`);
 
     // template leakage

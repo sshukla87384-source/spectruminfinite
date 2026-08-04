@@ -19,14 +19,10 @@
 
 <section class="section">
   <div class="wrap narrow article">
-    <h2>What we actually are</h2>
-    <p>Two teams in two timezones - New Jersey and Mumbai - running one queue. That structure is not a cost decision dressed up as a benefit; it is the only way same-day artwork turnaround works for a client in the US.</p>
-    <p>The work splits into four groups: getting artwork production-ready, building websites that hold up commercially, running paid acquisition against real numbers, and keeping the local and social presence in a state that does not lose you the call.</p>
-    <h2>How we are different from the agency you left</h2>
-    <p>We will tell you when something is not worth doing. If your ad spend is too low for the data to mean anything, we would rather put that money into artwork capacity or search visibility than take a management fee for babysitting a budget that cannot win.</p>
-    <p>We also do not do the thing where a strategist presents and someone junior delivers. The people who scope your job are the people who run it.</p>
-    <h2>What we will not claim</h2>
-    <p>No guaranteed rankings. No promised return on ad spend. No case studies with numbers we cannot show you the source of. Those three restraints cost us some deals and save every client who stays.</p>
+    <% aboutBody.forEach(function (blk) { %>
+      <% if (blk[0]) { %><h2><%= blk[0] %></h2><% } %>
+      <p><%= blk[1] %></p>
+    <% }); %>
   </div>
 </section>
 
@@ -66,7 +62,7 @@
       <% brand.offices.forEach(function (o) { %>
         <div class="office-card">
           <h3><%= o.label %></h3>
-          <p><%- o.lines.join('<br>') %></p>
+          <p><%- multiline(o.lines) %></p>
         </div>
       <% }); %>
       <div class="office-card">

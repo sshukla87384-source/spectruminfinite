@@ -1,0 +1,114 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<header class="page-head">
+  <div><h1>Team</h1><p class="muted">Roles decide which of the two areas each person can reach</p></div>
+</header>
+
+<div class="cols">
+  <section class="panel">
+    <div class="panel-head"><h2>Accounts</h2></div>
+    <table class="tbl">
+      <thead><tr><th>Name</th><th>Role</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <% users.forEach(function (u) { %>
+          <tr class="<%= u.active ? '' : 'dim' %>">
+            <td><b><%= u.name %></b><br><span class="muted sm"><%= u.email %></span></td>
+            <td>
+              <form method="post" action="/admin/users/<%= u.id %>/role" class="inline">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <select name="role" onchange="this.form.submit()">
+                  <% ROLES.forEach(function (r) { %>
+                    <option value="<%= r %>" <%= u.role === r ? 'selected' : '' %>><%= r %></option>
+                  <% }); %>
+                </select>
+              </form>
+            </td>
+            <td><span class="pill <%= u.active ? 's-won' : 's-lost' %>"><%= u.active ? 'active' : 'disabled' %></span></td>
+            <td class="row-actions">
+              <% if (u.id !== user.id) { %>
+                <form method="post" action="/admin/users/<%= u.id %>/toggle" class="inline">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="linkbtn" type="submit"><%= u.active ? 'Deactivate' : 'Reactivate' %></button>
+                </form>
+              <% } else { %><span class="muted sm">you</span><% } %>
+              <details class="pw">
+                <summary>Reset password</summary>
+                <form method="post" action="/admin/users/<%= u.id %>/password">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input name="password" type="text" minlength="10" required placeholder="New password, 10+ chars">
+                  <button class="linkbtn" type="submit">Set</button>
+                </form>
+              </details>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel pad">
+    <h2>Add someone</h2>
+    <form method="post" action="/admin/users">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="u-name">Name</label>
+      <input id="u-name" name="name" type="text" required>
+      <label for="u-email">Email</label>
+      <input id="u-email" name="email" type="email" required>
+      <label for="u-pass">Temporary password <span class="muted">10 characters minimum</span></label>
+      <input id="u-pass" name="password" type="text" required minlength="10">
+      <label for="u-role">Role</label>
+      <select id="u-role" name="role">
+        <option value="editor">editor — the website, read-only on leads</option>
+        <option value="sales">sales — leads, tickets, pipeline</option>
+        <option value="designer" selected>designer — job tickets only</option>
+        <option value="admin">admin — everything, including this page</option>
+      </select>
+      <button class="btn btn-red" type="submit">Create account</button>
+    </form>
+  </section>
+</div>
+
+<section class="panel pad">
+  <h2>What each role can do</h2>
+  <table class="tbl compact">
+    <thead><tr><th>Area</th><th>admin</th><th>editor</th><th>sales</th><th>designer</th></tr></thead>
+    <tbody>
+      <% [
+        ['Website content', 'content'], ['Media library', 'media'],
+        ['Site settings and SEO', 'settings'], ['Navigation', 'menus'],
+        ['Leads', 'leads'], ['Job tickets', 'tickets'],
+      ].forEach(function (row) { %>
+        <tr>
+          <td><%= row[0] %></td>
+          <% ROLES.forEach(function (r) { var v = CAN(r)[row[1]]; %>
+            <td class="sm <%= v ? '' : 'muted' %>"><%= v === 'write' ? 'write' : (v === 'read' ? 'read' : (v ? 'yes' : 'no')) %></td>
+          <% }); %>
+        </tr>
+      <% }); %>
+      <tr><td>Pipeline</td><% ROLES.forEach(function (r) { %><td class="sm <%= CAN(r).pipeline ? '' : 'muted' %>"><%= CAN(r).pipeline ? 'yes' : 'no' %></td><% }); %></tr>
+      <tr><td>Deal values</td><% ROLES.forEach(function (r) { %><td class="sm <%= CAN(r).seeValue ? '' : 'muted' %>"><%= CAN(r).seeValue ? 'visible' : 'hidden' %></td><% }); %></tr>
+      <tr><td>Delete leads</td><% ROLES.forEach(function (r) { %><td class="sm <%= CAN(r).deleteLeads ? '' : 'muted' %>"><%= CAN(r).deleteLeads ? 'yes' : 'no' %></td><% }); %></tr>
+      <tr><td>Manage team</td><% ROLES.forEach(function (r) { %><td class="sm <%= CAN(r).users ? '' : 'muted' %>"><%= CAN(r).users ? 'yes' : 'no' %></td><% }); %></tr>
+    </tbody>
+  </table>
+  <p class="hint">Read from <code>lib/auth.js</code> at render time, so this table cannot drift from
+     what the server actually enforces.</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>Audit log</h2></div>
+  <ul class="feed">
+    <% activity.forEach(function (a) { %>
+      <li>
+        <span class="feed-act"><%= a.action.replace(/_/g,' ') %></span>
+        <span class="feed-meta"><%= a.entity_type %><%= a.entity_id ? ' #' + a.entity_id : '' %> · <%= a.user_name || 'website' %></span>
+        <% if (a.detail) { %><span class="feed-detail"><%= a.detail %></span><% } %>
+        <time class="mono"><%= a.created_at %></time>
+      </li>
+    <% }); %>
+  </ul>
+</section>
+
+<%- include('../partials/office-foot') %>

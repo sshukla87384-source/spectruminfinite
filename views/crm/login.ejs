@@ -1,12 +1,13 @@
-<%- include('shell-head') %>
+<%- include('../partials/office-head') %>
 <body class="login-body">
   <div class="login-card">
     <img src="/static/img/spectrum-logo.png" alt="Spectrum Infinite" height="34">
     <h1>Team sign in</h1>
-    <p class="muted">Internal CRM. Leads, job tickets and pipeline.</p>
+    <p class="muted">Website admin and client CRM.</p>
     <% if (error) { %><div class="flash flash-err"><%= error %></div><% } %>
     <form method="post" action="/crm/login">
       <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="next" value="<%= next %>">
       <label for="email">Email</label>
       <input id="email" name="email" type="email" required autocomplete="username" value="<%= email %>" autofocus>
       <label for="password">Password</label>

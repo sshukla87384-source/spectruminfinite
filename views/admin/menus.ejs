@@ -1,0 +1,118 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<header class="page-head">
+  <div><h1>Navigation</h1><p class="muted">Header and footer menus</p></div>
+</header>
+
+<div class="cols">
+  <section class="panel">
+    <div class="panel-head"><h2>Header</h2></div>
+    <table class="tbl compact">
+      <thead><tr><th>Label</th><th>Link</th><th>Order</th><th></th></tr></thead>
+      <tbody>
+        <% header.forEach(function (item) { %>
+          <tr>
+            <td colspan="4" class="menu-row">
+              <form method="post" action="/admin/menus/<%= item.id %>" class="menu-form">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <input name="label" type="text" value="<%= item.label %>" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                <input name="href" type="text" value="<%= item.href %>" class="mono-input" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                <input name="sort_order" type="number" value="<%= item.sort_order %>" class="tiny" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                <% if (can.menus === 'write') { %><button class="linkbtn" type="submit">Save</button><% } %>
+              </form>
+              <% if (can.menus === 'write') { %>
+                <form method="post" action="/admin/menus/<%= item.id %>/delete" class="inline"
+                      onsubmit="return confirm('Remove &quot;<%= item.label %>&quot; and any items under it?')">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="linkbtn danger-btn" type="submit">Remove</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+          <% item.children.forEach(function (c) { %>
+            <tr class="child">
+              <td colspan="4" class="menu-row">
+                <span class="child-mark">↳</span>
+                <form method="post" action="/admin/menus/<%= c.id %>" class="menu-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input name="label" type="text" value="<%= c.label %>" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <input name="href" type="text" value="<%= c.href %>" class="mono-input" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <input name="sort_order" type="number" value="<%= c.sort_order %>" class="tiny" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <% if (can.menus === 'write') { %><button class="linkbtn" type="submit">Save</button><% } %>
+                </form>
+                <% if (can.menus === 'write') { %>
+                  <form method="post" action="/admin/menus/<%= c.id %>/delete" class="inline">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="linkbtn danger-btn" type="submit">Remove</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Footer</h2></div>
+      <table class="tbl compact">
+        <tbody>
+          <% footer.forEach(function (item) { %>
+            <tr>
+              <td class="menu-row">
+                <form method="post" action="/admin/menus/<%= item.id %>" class="menu-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input name="label" type="text" value="<%= item.label %>" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <input name="href" type="text" value="<%= item.href %>" class="mono-input" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <input name="sort_order" type="number" value="<%= item.sort_order %>" class="tiny" <%= can.menus === 'write' ? '' : 'disabled' %>>
+                  <% if (can.menus === 'write') { %><button class="linkbtn" type="submit">Save</button><% } %>
+                </form>
+                <% if (can.menus === 'write') { %>
+                  <form method="post" action="/admin/menus/<%= item.id %>/delete" class="inline">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="linkbtn danger-btn" type="submit">Remove</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+
+    <% if (can.menus === 'write') { %>
+      <section class="panel pad">
+        <h2>Add an item</h2>
+        <form method="post" action="/admin/menus">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <label for="location">Menu</label>
+          <select id="location" name="location">
+            <option value="header">Header</option>
+            <option value="footer">Footer</option>
+          </select>
+          <label for="parent_id">Nest under <span class="muted">header only</span></label>
+          <select id="parent_id" name="parent_id">
+            <option value="">— top level —</option>
+            <% header.forEach(function (h) { %><option value="<%= h.id %>"><%= h.label %></option><% }); %>
+          </select>
+          <label for="label">Label</label>
+          <input id="label" name="label" type="text" required maxlength="190">
+          <label for="href">Link</label>
+          <input id="href" name="href" type="text" required maxlength="255" list="hrefs" class="mono-input" placeholder="/services/seo">
+          <datalist id="hrefs">
+            <% suggestions.forEach(function (h) { %><option value="<%= h %>"></option><% }); %>
+          </datalist>
+          <label for="sort_order">Order</label>
+          <input id="sort_order" name="sort_order" type="number" value="99">
+          <button class="btn btn-red" type="submit">Add</button>
+        </form>
+      </section>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/office-foot') %>

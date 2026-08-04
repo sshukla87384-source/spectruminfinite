@@ -1,0 +1,110 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+<%
+  const joinPairs = (arr) => (arr || []).map((r) => `${r.q} | ${r.a}`).join('\n');
+  const ro = can.settings === 'write' ? '' : 'disabled';
+%>
+
+<header class="page-head">
+  <div><h1>Site settings</h1><p class="muted">Everything here appears across the whole website</p></div>
+</header>
+
+<form method="post" action="/admin/settings">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <div class="cols">
+    <div>
+      <section class="panel pad">
+        <h2>Identity</h2>
+        <label for="brand_name">Business name</label>
+        <input id="brand_name" name="brand_name" type="text" value="<%= s.brand_name || '' %>" <%= ro %>>
+        <label for="tagline">Tagline</label>
+        <input id="tagline" name="tagline" type="text" value="<%= s.tagline || '' %>" <%= ro %>>
+        <label for="positioning">Positioning sentence <span class="muted">used in schema markup</span></label>
+        <textarea id="positioning" name="positioning" rows="3" <%= ro %>><%= s.positioning || '' %></textarea>
+        <div class="grid2 tight">
+          <div><label for="years">Years in business</label>
+            <input id="years" name="years" type="text" value="<%= s.years || '' %>" <%= ro %>></div>
+          <div><label for="projects">Projects delivered</label>
+            <input id="projects" name="projects" type="text" value="<%= s.projects || '' %>" <%= ro %>></div>
+        </div>
+        <label for="regions">Regions served</label>
+        <input id="regions" name="regions" type="text" value="<%= s.regions || '' %>" <%= ro %>>
+        <p class="hint">These two numbers appear in the footer, hero and About page. Your previous
+           site stated both "16+ years / 1000+ projects" and "over 10 years / 100+ brands" in
+           different places — whatever you set here is used everywhere.</p>
+      </section>
+
+      <section class="panel pad">
+        <h2>Contact</h2>
+        <div class="grid2 tight">
+          <div><label for="phone_us">US phone</label>
+            <input id="phone_us" name="phone_us" type="text" value="<%= s.phone_us || '' %>" <%= ro %>></div>
+          <div><label for="phone_in">India phone</label>
+            <input id="phone_in" name="phone_in" type="text" value="<%= s.phone_in || '' %>" <%= ro %>></div>
+        </div>
+        <p class="hint">The <code>tel:</code> links are generated from these automatically.</p>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="<%= s.email || '' %>" <%= ro %>>
+        <label for="offices">Offices — one per line, <code>Label | address line | address line</code></label>
+        <textarea id="offices" name="offices" rows="4" class="mono-input" <%= ro %>><%= (s.offices || []).map(function (o) { return [o.label].concat(o.lines || []).join(' | '); }).join('\n') %></textarea>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel pad sticky">
+        <h2>Save</h2>
+        <p class="muted sm">Changes appear on the site immediately.</p>
+        <% if (can.settings === 'write') { %>
+          <button class="btn btn-red" type="submit">Save settings</button>
+        <% } else { %>
+          <p class="muted sm">Your role (<%= user.role %>) cannot change settings.</p>
+        <% } %>
+      </section>
+
+      <section class="panel pad">
+        <h2>Homepage stats</h2>
+        <label for="stats">One per line, <code>Number | Suffix | Label</code></label>
+        <textarea id="stats" name="stats" rows="5" class="mono-input" <%= ro %>><%= (s.stats || []).map(function (x) { return [x.value, x.suffix, x.label].join(' | '); }).join('\n') %></textarea>
+      </section>
+
+      <section class="panel pad">
+        <h2>Enquiry form options</h2>
+        <label for="service_options">One per line — appears in the "What do you need?" dropdown</label>
+        <textarea id="service_options" name="service_options" rows="8" class="mono-input" <%= ro %>><%= (s.service_options || []).join('\n') %></textarea>
+      </section>
+
+      <section class="panel pad">
+        <h2>Work categories</h2>
+        <label for="work_categories">One per line</label>
+        <textarea id="work_categories" name="work_categories" rows="6" class="mono-input" <%= ro %>><%= (s.work_categories || []).join('\n') %></textarea>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel pad">
+    <h2>Testimonials</h2>
+    <label for="testimonials">One per line, <code>Quote | Who | Where</code></label>
+    <textarea id="testimonials" name="testimonials" rows="6" class="mono-input" <%= ro %>><%= (s.testimonials || []).map(function (t) { return [t.quote, t.who, t.where].join(' | '); }).join('\n') %></textarea>
+    <p class="hint">Anonymous by client type is more defensible than invented names. Use real names
+       only where you have written permission.</p>
+  </section>
+
+  <section class="panel pad">
+    <h2>How starting works</h2>
+    <label for="process">One per line, <code>Number | Title | Description</code></label>
+    <textarea id="process" name="process" rows="5" class="mono-input" <%= ro %>><%= (s.process || []).map(function (p) { return [p.n, p.title, p.body].join(' | '); }).join('\n') %></textarea>
+  </section>
+
+  <section class="panel pad">
+    <h2>Homepage FAQ</h2>
+    <label for="home_faqs">One per line, <code>Question | Answer</code></label>
+    <textarea id="home_faqs" name="home_faqs" rows="8" class="mono-input" <%= ro %>><%= joinPairs(s.home_faqs) %></textarea>
+    <p class="hint">These are also published as FAQPage structured data, so they can appear directly
+       in search results.</p>
+    <% if (can.settings === 'write') { %><button class="btn btn-red" type="submit">Save settings</button><% } %>
+  </section>
+</form>
+
+<%- include('../partials/office-foot') %>

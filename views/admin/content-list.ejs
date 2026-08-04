@@ -1,0 +1,51 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<header class="page-head">
+  <div>
+    <h1><%= meta.label %></h1>
+    <p class="muted"><%= items.length %> total · drag rows to reorder how they appear on the site</p>
+  </div>
+  <% if (can.content === 'write') { %>
+    <a class="btn btn-red" href="/admin/content/<%= type %>/new">New <%= type %></a>
+  <% } %>
+</header>
+
+<section class="panel">
+  <table class="tbl sortable" data-reorder="/admin/content/<%= type %>/reorder" data-csrf="<%= csrfToken %>">
+    <thead><tr><th style="width:28px"></th><th>Title</th><th>URL</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+    <tbody>
+      <% if (!items.length) { %>
+        <tr><td colspan="6" class="empty">Nothing here yet. Create the first one.</td></tr>
+      <% } %>
+      <% items.forEach(function (p) { %>
+        <tr draggable="true" data-id="<%= p.id %>">
+          <td class="grip" title="Drag to reorder">⋮⋮</td>
+          <td><a href="/admin/content/<%= type %>/<%= p.id %>"><b><%= p.title %></b></a>
+              <% if (p.eyebrow) { %><br><span class="muted sm"><%= p.eyebrow %></span><% } %></td>
+          <td class="sm mono muted"><a href="<%= meta.route %>/<%= p.slug %>" target="_blank" rel="noopener"><%= meta.route %>/<%= p.slug %></a></td>
+          <td><span class="pill <%= p.status === 'published' ? 's-won' : 's-lost' %>"><%= p.status %></span></td>
+          <td class="sm muted"><%= p.updated_at.slice(0,10) %></td>
+          <td class="row-actions">
+            <% if (can.content === 'write') { %>
+              <form method="post" action="/admin/content/<%= type %>/<%= p.id %>/status" class="inline">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="linkbtn" type="submit"><%= p.status === 'published' ? 'Unpublish' : 'Publish' %></button>
+              </form>
+            <% } %>
+            <% if (can.deleteContent) { %>
+              <form method="post" action="/admin/content/<%= type %>/<%= p.id %>/delete" class="inline"
+                    onsubmit="return confirm('Delete &quot;<%= p.title %>&quot; permanently?')">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="linkbtn danger-btn" type="submit">Delete</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/office-foot') %>

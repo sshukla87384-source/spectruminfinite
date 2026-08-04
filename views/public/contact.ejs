@@ -42,7 +42,7 @@
       <% brand.offices.forEach(function (o) { %>
         <div class="office-card">
           <h3><%= o.label %></h3>
-          <p><%- o.lines.join('<br>') %></p>
+          <p><%- multiline(o.lines) %></p>
         </div>
       <% }); %>
     </div>

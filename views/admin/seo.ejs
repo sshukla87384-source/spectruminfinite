@@ -1,0 +1,84 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<header class="page-head">
+  <div><h1>SEO</h1><p class="muted">Homepage meta, crawler rules, and a check across every page</p></div>
+</header>
+
+<div class="cols">
+  <div>
+    <form method="post" action="/admin/seo">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <section class="panel pad">
+        <h2>Homepage</h2>
+        <label for="home_meta_title">Meta title</label>
+        <input id="home_meta_title" name="home_meta_title" type="text" maxlength="255"
+               value="<%= s.home_meta_title || '' %>" data-counter="hmt" <%= can.settings === 'write' ? '' : 'disabled' %>>
+        <p class="hint"><span id="hmt"><%= (s.home_meta_title || '').length %></span> characters — aim for under 60</p>
+        <label for="home_meta_desc">Meta description</label>
+        <textarea id="home_meta_desc" name="home_meta_desc" rows="4" maxlength="500"
+                  data-counter="hmd" <%= can.settings === 'write' ? '' : 'disabled' %>><%= s.home_meta_desc || '' %></textarea>
+        <p class="hint"><span id="hmd"><%= (s.home_meta_desc || '').length %></span> characters — aim for under 160</p>
+      </section>
+
+      <section class="panel pad">
+        <h2>Crawlers and analytics</h2>
+        <label for="robots_extra">Extra robots.txt lines</label>
+        <textarea id="robots_extra" name="robots_extra" rows="4" class="mono-input" <%= can.settings === 'write' ? '' : 'disabled' %>><%= s.robots_extra || '' %></textarea>
+        <p class="hint"><code>/admin</code> and <code>/crm</code> are already disallowed and excluded from the sitemap.</p>
+        <label for="ga_measurement_id">Google Analytics measurement ID</label>
+        <input id="ga_measurement_id" name="ga_measurement_id" type="text" maxlength="40"
+               placeholder="G-XXXXXXXXXX" value="<%= s.ga_measurement_id || '' %>" <%= can.settings === 'write' ? '' : 'disabled' %>>
+        <p class="hint">Stored but not injected. Adding a third-party script means widening the
+           Content Security Policy in <code>server.js</code> — deliberately a manual step.</p>
+        <% if (can.settings === 'write') { %><button class="btn btn-red" type="submit">Save</button><% } %>
+      </section>
+    </form>
+  </div>
+
+  <div>
+    <section class="panel">
+      <div class="panel-head"><h2>Page check</h2><span class="mono sm"><%= issues.length %> to look at</span></div>
+      <% if (!issues.length) { %>
+        <p class="empty">Every page has a meta title and description within a sensible length.</p>
+      <% } else { %>
+        <table class="tbl compact">
+          <thead><tr><th>Page</th><th>Problem</th></tr></thead>
+          <tbody>
+            <% issues.forEach(function (p) { %>
+              <tr>
+                <td><a href="/admin/content/<%= p.type %>/<%= p.id %>"><%= p.title %></a><br>
+                    <span class="muted sm"><%= p.type %></span></td>
+                <td class="sm">
+                  <% if (!p.meta_title) { %><span class="warn-inline">No meta title</span><br><% } %>
+                  <% if (!p.meta_desc) { %><span class="warn-inline">No meta description</span><br><% } %>
+                  <% if (p.meta_title && p.meta_title.length > 65) { %><span class="warn-inline">Title <%= p.meta_title.length %> chars — will be cut off</span><br><% } %>
+                  <% if (p.meta_desc && p.meta_desc.length > 165) { %><span class="warn-inline">Description <%= p.meta_desc.length %> chars — will be cut off</span><% } %>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+
+    <section class="panel pad">
+      <h2>All pages</h2>
+      <table class="tbl compact">
+        <thead><tr><th>Page</th><th>Title len</th><th>Desc len</th></tr></thead>
+        <tbody>
+          <% pages.forEach(function (p) { %>
+            <tr>
+              <td class="sm"><a href="/admin/content/<%= p.type %>/<%= p.id %>"><%= p.title %></a></td>
+              <td class="sm <%= (p.meta_title || '').length > 65 ? 'overdue' : 'muted' %>"><%= (p.meta_title || '').length %></td>
+              <td class="sm <%= (p.meta_desc || '').length > 165 ? 'overdue' : 'muted' %>"><%= (p.meta_desc || '').length %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</div>
+
+<%- include('../partials/office-foot') %>

@@ -195,3 +195,55 @@ form .btn{margin-top:18px}
 .login-foot{margin-top:20px;text-align:center;font-size:13px}
 .login-foot a{color:#7c8296;text-decoration:none}
 .login-foot a:hover{color:var(--navy)}
+
+/* ============================================================
+   ADMIN PANEL ADDITIONS
+   ============================================================ */
+.side-area{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ice);opacity:.6;border-left:1px solid rgba(255,255,255,.25);padding-left:8px;margin-left:8px}
+.side-group{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ice);opacity:.38;padding:16px 12px 6px}
+.kpi-link{text-decoration:none;transition:transform .15s ease,box-shadow .15s ease;display:block}
+.kpi-link:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,26,112,.1)}
+.sticky{position:sticky;top:26px}
+.row-actions{white-space:nowrap;text-align:right}
+.row-actions form{margin-left:10px}
+.grip{cursor:grab;color:#c3c8d6;text-align:center;user-select:none;letter-spacing:-2px}
+tr.dragging{opacity:.4;background:var(--ice)}
+tr.child td{padding-left:26px}
+.child-mark{color:#a8aec0;margin-right:6px}
+
+/* form helpers */
+.hint{font-size:12px;color:#8d93a8;margin-top:6px;line-height:1.5}
+.hint code,code{font-family:var(--mono);font-size:11.5px;background:#eef1f9;
+  padding:2px 5px;border-radius:4px;color:var(--navy)}
+.mono-input{font-family:var(--mono);font-size:12.5px;line-height:1.6}
+.prefixed{display:flex;align-items:stretch;gap:0}
+.prefixed .prefix{font-family:var(--mono);font-size:12px;color:#8d93a8;background:#eef1f9;
+  border:1.5px solid var(--line);border-right:0;border-radius:8px 0 0 8px;padding:9px 10px;white-space:nowrap}
+.prefixed input:not(.swatch){border-radius:0 8px 8px 0}
+.prefixed .swatch{width:44px;padding:2px;flex:0 0 44px;border-radius:8px 0 0 8px;border-right:0}
+.tiny{width:70px!important;min-width:0!important;flex:0 0 70px!important}
+.thumb-preview{margin-top:10px;border:1.5px solid var(--line);border-radius:8px;max-height:130px;width:auto}
+.warn-inline{display:inline-block;font-size:11.5px;color:#b2431a;background:#fff0e8;
+  border:1px solid #e0662f;border-radius:4px;padding:1px 6px;margin-top:4px}
+details.pw{margin-top:8px}
+details.pw summary{cursor:pointer;font-size:12.5px;color:var(--navy);text-decoration:underline}
+details.pw form{display:flex;gap:6px;align-items:center;margin-top:8px}
+details.pw input{width:auto;flex:1;font-size:13px;padding:6px 9px}
+
+/* menu editor */
+.menu-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.menu-form{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap}
+.menu-form input{width:auto;flex:1 1 130px;min-width:0;padding:6px 9px;font-size:13px;margin:0}
+.menu-form .btn,.menu-form .linkbtn{margin:0}
+
+/* media library */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:16px}
+.media-card{border:1.5px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.media-card img{width:100%;height:150px;object-fit:cover;background:#eef1f9;display:block}
+.media-card figcaption{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.media-card figcaption>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alt-form{display:flex;gap:6px;align-items:center;margin-top:4px}
+.alt-form input{width:auto;flex:1;min-width:0;font-size:12.5px;padding:6px 8px;margin:0}
+.alt-form .linkbtn{white-space:nowrap}

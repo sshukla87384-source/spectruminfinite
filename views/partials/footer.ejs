@@ -12,31 +12,29 @@
       </div>
       <div class="ft-col">
         <h3>Services</h3>
-        <% nav.find(n => n.label === 'Services').children.forEach(function (c) { %>
+        <% var svcTop = headerMenu.filter(function (n) { return n.label === 'Services'; })[0];
+           var svcKids = (svcTop && svcTop.children) || []; %>
+        <% svcKids.forEach(function (c) { %>
           <a href="<%= c.href %>"><%= c.label %></a>
         <% }); %>
       </div>
       <div class="ft-col">
         <h3>Industries</h3>
-        <a href="/industries/promotional-products">Promo distributors</a>
-        <a href="/industries/custom-apparel">Custom apparel</a>
-        <a href="/industries/print-and-packaging">Print &amp; packaging</a>
-        <a href="/industries/ecommerce">E-commerce</a>
-        <a href="/industries/healthcare">Healthcare</a>
-        <a href="/industries/agencies">Agencies (white label)</a>
+        <% footerIndustries.forEach(function (x) { %>
+          <a href="/industries/<%= x.slug %>"><%= x.nav_label %></a>
+        <% }); %>
       </div>
       <div class="ft-col">
         <h3>Company</h3>
-        <a href="/about">About</a>
-        <a href="/work">Work</a>
-        <a href="/insights">Insights</a>
-        <a href="/contact">Contact</a>
-        <a href="/crm">Team sign in</a>
+        <% footerMenu.forEach(function (f) { %>
+          <a href="<%= f.href %>"><%= f.label %></a>
+        <% }); %>
+        <a href="/login">Team sign in</a>
       </div>
       <div class="ft-col ft-offices">
         <h3>Offices</h3>
         <% brand.offices.forEach(function (o) { %>
-          <p><b><%= o.label %></b><br><%- o.lines.map(l => l.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('<br>') %></p>
+          <p><b><%= o.label %></b><br><%- multiline(o.lines) %></p>
         <% }); %>
       </div>
     </div>

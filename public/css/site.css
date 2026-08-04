@@ -328,3 +328,70 @@ h3{font-size:clamp(18px,2.1vw,23px);color:var(--navy)}
 .ft-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(230,235,255,.14);margin-top:44px;padding-top:22px;opacity:.6}
 @media(max-width:1000px){.ft-top{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ft-top{grid-template-columns:1fr}}
+
+/* ============================================================
+   DESIGN REFINEMENT
+   Image slots wired to the media library, plus mobile and
+   motion polish. Brand palette unchanged.
+   ============================================================ */
+
+/* inner-page hero with artwork ------------------------------- */
+.ip-hero.has-art{display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center;
+  overflow:hidden;padding-right:0}
+.ip-hero.has-art>.wrap{max-width:calc(var(--maxw) * .62);margin-right:0;padding-right:0}
+.ip-art{position:relative;align-self:stretch;min-height:280px}
+.ip-art img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius) 0 0 var(--radius);
+  box-shadow:var(--shadow)}
+.ip-art::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc);
+  border-radius:3px}
+@media(max-width:900px){
+  .ip-hero.has-art{grid-template-columns:1fr;gap:26px;padding-right:0}
+  .ip-hero.has-art>.wrap{max-width:var(--maxw);padding-right:24px}
+  .ip-art{min-height:200px;padding:0 24px}
+  .ip-art img{border-radius:var(--radius)}
+  .ip-art::after{display:none}
+}
+
+/* work thumbnails ------------------------------------------- */
+.w-thumb{background-size:cover;background-position:center;background-repeat:no-repeat}
+.w-thumb-blank{background:var(--spectrum);opacity:.9}
+.w-card:hover .w-thumb{filter:saturate(1.08)}
+
+/* typography and rhythm ------------------------------------- */
+h1{text-wrap:balance}
+h2,h3{text-wrap:balance}
+.lede{text-wrap:pretty}
+.section{padding:88px 0}
+@media(max-width:700px){
+  .section{padding:56px 0}
+  .wrap{padding:0 18px}
+  .ctas{gap:10px}
+  .btn{padding:13px 22px;font-size:14.5px}
+  .stats div{padding:14px 18px 0 0;margin-right:12px}
+  .stats b{font-size:24px}
+  .hero{padding:64px 0 56px}
+  .ip-hero{padding:38px 0 44px}
+  .fq summary{padding:18px 4px;gap:12px}
+  .fq .a{padding-left:34px}
+  .d-head{padding:20px 4px;gap:14px}
+  .intake{padding:56px 0}
+  .iticket{padding:20px}
+}
+
+/* motion, all of it opt-out ---------------------------------- */
+.svc-card,.ind-tile,.w-card,.post-card{will-change:transform}
+.d-row.open .d-inner{animation:fadeup .4s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn-red:active,.btn-navy:active{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  .d-row.open .d-inner{animation:none}
+  .svc-card:hover,.ind-tile:hover,.w-card:hover,.post-card:hover{transform:none}
+}
+
+/* print ------------------------------------------------------ */
+@media print{
+  .hd,.intake,.ft,.belt-strip,.ctas{display:none}
+  body{font-size:11pt;color:#000}
+  .section{padding:14pt 0}
+  a[href^="/"]::after{content:" (spectruminfinite.com" attr(href) ")";font-size:9pt;color:#555}
+}

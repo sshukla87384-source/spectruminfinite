@@ -1,137 +1,136 @@
 'use strict';
+/** Public website. Everything is read from the database. */
 const express = require('express');
-const { q, log } = require('../db');
-const site = require('../content/site');
-const { services, bySlug: serviceBySlug } = require('../content/services');
-const { industries, bySlug: industryBySlug } = require('../content/industries');
-const { work, posts, categories, bySlugWork, bySlugPost } = require('../content/work');
+const M = require('../models');
+const P = require('../lib/present');
 
 module.exports = function ({ requireCsrf, rateLimit }) {
   const r = express.Router();
-
-  const ordered = [...services].sort((a, b) => a.order - b.order);
+  const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 
   /* ------------------------------------------------------------------ home */
-  r.get('/', (req, res) => {
+  r.get('/', wrap(async (req, res) => {
+    const s = res.locals.settings;
+    const [services, industries, work, posts] = await Promise.all([
+      M.pages.listPublished('service'), M.pages.listPublished('industry'),
+      M.pages.listPublished('work'), M.pages.listPublished('post'),
+    ]);
     res.render('public/home', {
-      metaTitle: 'Design, Websites, Marketing and Local Search | Spectrum Infinite',
-      metaDesc: 'Spectrum Infinite clears the bottlenecks that slow a business down: production-ready artwork, websites that convert, and marketing measured against revenue.',
-      canonical: '/',
-      pillars: site.pillars, stats: site.stats, testimonials: site.testimonials,
-      process: site.process, faqs: site.faqs, services: ordered,
-      industries, work: work.slice(0, 3), posts: posts.slice(0, 3),
-      serviceOptions: site.serviceOptions,
+      metaTitle: s.home_meta_title, metaDesc: s.home_meta_desc, canonical: '/',
+      pillars: s.pillars || [], stats: s.stats || [], testimonials: s.testimonials || [],
+      process: s.process || [], faqs: s.home_faqs || [],
+      services: P.pages(services), industries: P.pages(industries),
+      work: P.pages(work).slice(0, 3), posts: P.pages(posts).slice(0, 3),
     });
-  });
+  }));
 
   /* -------------------------------------------------------------- services */
-  r.get('/services', (req, res) => {
+  r.get('/services', wrap(async (req, res) => {
+    const services = P.pages(await M.pages.listPublished('service'));
     res.render('public/services-index', {
-      metaTitle: 'Services | Design, Web, Marketing, Local Search | Spectrum Infinite',
+      metaTitle: `Services | Design, Web, Marketing, Local Search | ${res.locals.brand.name}`,
       metaDesc: 'Nine services across four bottlenecks: artwork production, websites, paid acquisition and local presence.',
-      canonical: '/services',
-      services: ordered, pillars: site.pillars,
+      canonical: '/services', services, pillars: res.locals.settings.pillars || [],
     });
-  });
+  }));
 
-  r.get('/services/:slug', (req, res, next) => {
-    const s = serviceBySlug[req.params.slug];
+  r.get('/services/:slug', wrap(async (req, res, next) => {
+    const s = P.page(await M.pages.bySlug('service', req.params.slug));
     if (!s) return next();
-    const related = ordered.filter((x) => x.slug !== s.slug && x.pillar === s.pillar).slice(0, 3);
-    const fallback = ordered.filter((x) => x.slug !== s.slug).slice(0, 3);
+    const all = P.pages(await M.pages.listPublished('service'));
+    const sameP = all.filter((x) => x.slug !== s.slug && x.pillar === s.pillar).slice(0, 3);
+    const related = sameP.length ? sameP : all.filter((x) => x.slug !== s.slug).slice(0, 3);
+    const industries = P.pages(await M.pages.listPublished('industry')).slice(0, 4);
     res.render('public/service', {
-      metaTitle: s.metaTitle, metaDesc: s.metaDesc,
-      canonical: `/services/${s.slug}`,
-      s, related: related.length ? related : fallback,
-      serviceOptions: site.serviceOptions, industries: industries.slice(0, 4),
+      metaTitle: s.meta_title, metaDesc: s.meta_desc,
+      canonical: `/services/${s.slug}`, s, related, industries,
     });
-  });
+  }));
 
   /* ------------------------------------------------------------ industries */
-  r.get('/industries', (req, res) => {
+  r.get('/industries', wrap(async (req, res) => {
     res.render('public/industries-index', {
-      metaTitle: 'Industries We Work In | Spectrum Infinite',
+      metaTitle: `Industries We Work In | ${res.locals.brand.name}`,
       metaDesc: 'Promotional products, custom apparel, print and packaging, e-commerce, healthcare, and white-label work for agencies.',
-      canonical: '/industries', industries,
+      canonical: '/industries', industries: P.pages(await M.pages.listPublished('industry')),
     });
-  });
+  }));
 
-  r.get('/industries/:slug', (req, res, next) => {
-    const i = industryBySlug[req.params.slug];
+  r.get('/industries/:slug', wrap(async (req, res, next) => {
+    const i = P.page(await M.pages.bySlug('industry', req.params.slug));
     if (!i) return next();
+    const others = P.pages(await M.pages.listPublished('industry')).filter((x) => x.slug !== i.slug);
     res.render('public/industry', {
-      metaTitle: i.metaTitle, metaDesc: i.metaDesc,
-      canonical: `/industries/${i.slug}`,
-      i, serviceOptions: site.serviceOptions,
-      others: industries.filter((x) => x.slug !== i.slug),
+      metaTitle: i.meta_title, metaDesc: i.meta_desc,
+      canonical: `/industries/${i.slug}`, i, others,
     });
-  });
+  }));
 
   /* ------------------------------------------------------------------ work */
-  r.get('/work', (req, res) => {
+  r.get('/work', wrap(async (req, res) => {
     res.render('public/work-index', {
-      metaTitle: 'Selected Work | Spectrum Infinite',
+      metaTitle: `Selected Work | ${res.locals.brand.name}`,
       metaDesc: 'Production artwork, storefronts, campaigns and local search work across promotional products, apparel, print and healthcare.',
-      canonical: '/work', work, categories,
+      canonical: '/work', work: P.pages(await M.pages.listPublished('work')),
+      categories: res.locals.settings.work_categories || [],
     });
-  });
+  }));
 
-  r.get('/work/:slug', (req, res, next) => {
-    const w = bySlugWork[req.params.slug];
+  r.get('/work/:slug', wrap(async (req, res, next) => {
+    const w = P.page(await M.pages.bySlug('work', req.params.slug));
     if (!w) return next();
+    const more = P.pages(await M.pages.listPublished('work')).filter((x) => x.slug !== w.slug).slice(0, 3);
     res.render('public/work-detail', {
-      metaTitle: `${w.title} | Work | Spectrum Infinite`,
-      metaDesc: w.bottleneck,
-      canonical: `/work/${w.slug}`,
-      w, more: work.filter((x) => x.slug !== w.slug).slice(0, 3),
+      metaTitle: w.meta_title, metaDesc: w.meta_desc,
+      canonical: `/work/${w.slug}`, w, more,
     });
-  });
+  }));
 
   /* -------------------------------------------------------------- insights */
-  r.get('/insights', (req, res) => {
+  r.get('/insights', wrap(async (req, res) => {
     res.render('public/insights-index', {
-      metaTitle: 'Insights | Production, Websites and Growth | Spectrum Infinite',
+      metaTitle: `Insights | Production, Websites and Growth | ${res.locals.brand.name}`,
       metaDesc: 'Practical writing on artwork production, website performance and paid acquisition, aimed at people who have to ship the work.',
-      canonical: '/insights', posts,
+      canonical: '/insights', posts: P.pages(await M.pages.listPublished('post')),
     });
-  });
+  }));
 
-  r.get('/insights/:slug', (req, res, next) => {
-    const p = bySlugPost[req.params.slug];
+  r.get('/insights/:slug', wrap(async (req, res, next) => {
+    const p = P.page(await M.pages.bySlug('post', req.params.slug));
     if (!p) return next();
+    const more = P.pages(await M.pages.listPublished('post')).filter((x) => x.slug !== p.slug).slice(0, 3);
     res.render('public/insight', {
-      metaTitle: `${p.title} | Spectrum Infinite`,
-      metaDesc: p.excerpt, canonical: `/insights/${p.slug}`,
-      p, more: posts.filter((x) => x.slug !== p.slug).slice(0, 3),
+      metaTitle: p.meta_title, metaDesc: p.meta_desc,
+      canonical: `/insights/${p.slug}`, p, more,
     });
-  });
+  }));
 
   /* ----------------------------------------------------------------- about */
-  r.get('/about', (req, res) => {
+  r.get('/about', wrap(async (req, res) => {
+    const s = res.locals.settings;
     res.render('public/about', {
-      metaTitle: 'About Spectrum Infinite | 16+ Years in Production',
+      metaTitle: `About ${s.brand_name} | ${s.years} Years in Production`,
       metaDesc: 'A production studio and growth team working across the US, UAE and India. What we do, how we work, and who we do it for.',
       canonical: '/about',
-      stats: site.stats, process: site.process, testimonials: site.testimonials,
-      pillars: site.pillars,
+      stats: s.stats || [], process: s.process || [],
+      testimonials: s.testimonials || [], aboutBody: s.about_body || [],
     });
-  });
+  }));
 
   /* --------------------------------------------------------------- contact */
-  r.get('/contact', (req, res) => {
+  r.get('/contact', wrap(async (req, res) => {
     res.render('public/contact', {
-      metaTitle: 'Contact Spectrum Infinite | Start a Project',
+      metaTitle: `Contact ${res.locals.brand.name} | Start a Project`,
       metaDesc: 'Tell us what is stuck. Offices in New Jersey and Mumbai, serving the US, UAE and India. Replies within one business day.',
-      canonical: '/contact', serviceOptions: site.serviceOptions, sent: false,
+      canonical: '/contact', sent: false,
     });
-  });
+  }));
 
-  /* --------------------------------------------------- form intake -> CRM */
-  const clean = (v, max = 2000) =>
-    typeof v === 'string' ? v.trim().slice(0, max) : '';
+  /* ---------------------------------------------------- form intake -> CRM */
+  const clean = (v, max = 2000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const looksLikeEmail = (v) => /^[^@\s]+@[^@\s.]+\.[^@\s]{2,}$/.test(v);
 
-  function handleIntake(req, res, wantsJson) {
+  async function handleIntake(req, res, wantsJson) {
     const name = clean(req.body.name, 120);
     const email = clean(req.body.email, 160);
     const phone = clean(req.body.phone, 60);
@@ -144,57 +143,62 @@ module.exports = function ({ requireCsrf, rateLimit }) {
     if (name.length < 2) errors.push('Enter your name.');
     if (!looksLikeEmail(email)) errors.push('Enter a valid email address.');
     if (message.length < 5) errors.push('Tell us briefly what you need.');
-    // Honeypot: real users never fill this.
     if (clean(req.body.website_url, 200)) errors.push('Submission rejected.');
 
     if (errors.length) {
       if (wantsJson) return res.status(422).json({ ok: false, errors });
       return res.status(422).render('public/contact', {
-        metaTitle: 'Contact Spectrum Infinite | Start a Project',
-        metaDesc: 'Tell us what is stuck.', canonical: '/contact',
-        serviceOptions: site.serviceOptions, sent: false, errors,
+        metaTitle: `Contact ${res.locals.brand.name}`, metaDesc: 'Tell us what is stuck.',
+        canonical: '/contact', sent: false, errors,
         values: { name, email, phone, company, service, message },
       });
     }
 
-    const info = q.insertLead.run(name, email, phone || null, company || null,
-      service || null, message, sourcePage);
-    const id = Number(info.lastInsertRowid);
-    log('lead', id, null, 'received', `${service || 'General enquiry'} via ${sourcePage}`);
+    const id = await M.leads.create({
+      name, email, phone: phone || null, company: company || null,
+      service: service || null, message, source_page: sourcePage,
+    });
+    await M.activity.log('lead', id, null, 'received',
+      `${service || 'General enquiry'} via ${sourcePage}`);
 
     if (wantsJson) return res.status(201).json({ ok: true, id });
     return res.render('public/contact', {
-      metaTitle: 'Thank you | Spectrum Infinite',
+      metaTitle: `Thank you | ${res.locals.brand.name}`,
       metaDesc: 'Your enquiry has been received.', canonical: '/contact',
-      serviceOptions: site.serviceOptions, sent: true, ref: id,
+      sent: true, ref: id,
     });
   }
 
   const intakeLimit = rateLimit({ windowMs: 10 * 60_000, max: 8 });
+  r.post('/contact', intakeLimit, requireCsrf, wrap(async (req, res) => handleIntake(req, res, false)));
+  r.post('/api/leads', intakeLimit, requireCsrf, wrap(async (req, res) => handleIntake(req, res, true)));
 
-  r.post('/contact', intakeLimit, requireCsrf, (req, res) => handleIntake(req, res, false));
-  r.post('/api/leads', intakeLimit, requireCsrf, (req, res) => handleIntake(req, res, true));
-
-  /* --------------------------------------------------------- sitemap/robots */
-  r.get('/robots.txt', (req, res) => {
+  /* -------------------------------------------------------- robots/sitemap */
+  r.get('/robots.txt', wrap(async (req, res) => {
+    const extra = res.locals.settings.robots_extra || '';
     res.type('text/plain').send(
-      `User-agent: *\nAllow: /\nDisallow: /crm\n\nSitemap: ${req.protocol}://${req.get('host')}/sitemap.xml\n`);
-  });
+      `User-agent: *\nAllow: /\nDisallow: /crm\nDisallow: /admin\n${extra ? extra + '\n' : ''}\n` +
+      `Sitemap: ${req.protocol}://${req.get('host')}/sitemap.xml\n`);
+  }));
 
-  r.get('/sitemap.xml', (req, res) => {
+  r.get('/sitemap.xml', wrap(async (req, res) => {
     const base = `${req.protocol}://${req.get('host')}`;
+    const [services, industries, work, posts] = await Promise.all([
+      M.pages.listPublished('service'), M.pages.listPublished('industry'),
+      M.pages.listPublished('work'), M.pages.listPublished('post'),
+    ]);
     const urls = [
       '/', '/services', '/industries', '/work', '/insights', '/about', '/contact',
-      ...ordered.map((s) => `/services/${s.slug}`),
-      ...industries.map((i) => `/industries/${i.slug}`),
-      ...work.map((w) => `/work/${w.slug}`),
-      ...posts.map((p) => `/insights/${p.slug}`),
+      ...services.map((x) => `/services/${x.slug}`),
+      ...industries.map((x) => `/industries/${x.slug}`),
+      ...work.map((x) => `/work/${x.slug}`),
+      ...posts.map((x) => `/insights/${x.slug}`),
     ];
     res.type('application/xml').send(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n') +
-      `\n</urlset>\n`);
-  });
+      '\n</urlset>\n');
+  }));
 
   return r;
 };

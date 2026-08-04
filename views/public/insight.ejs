@@ -35,7 +35,7 @@
 <%- include('../partials/intake') %>
 </main>
 <script type="application/ld+json">
-<%- JSON.stringify({ '@context':'https://schema.org', '@type':'BlogPosting',
+<%- jsonLd({ '@context':'https://schema.org', '@type':'BlogPosting',
   headline: p.title, datePublished: p.date, description: p.excerpt,
   author: { '@type':'Organization', name: brand.name },
   publisher: { '@type':'Organization', name: brand.name } }) %>

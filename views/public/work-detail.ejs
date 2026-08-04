@@ -2,7 +2,7 @@
 <body>
 <%- include('../partials/header') %>
 <main id="main" style="--acc:<%= w.accent %>">
-<section class="ip-hero">
+<section class="ip-hero<%= w.heroImage ? ' has-art' : '' %>">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>/</span> <a href="/work">Work</a> <span>/</span> <%= w.title %>
@@ -14,6 +14,11 @@
       <% w.tags.forEach(function (t) { %><span class="chip"><%= t %></span><% }); %>
     </div>
   </div>
+  <% if (w.heroImage) { %>
+    <div class="ip-art" aria-hidden="true">
+      <img src="/uploads/<%= w.heroImage %>" alt="" loading="lazy" decoding="async">
+    </div>
+  <% } %>
 </section>
 
 <section class="section">

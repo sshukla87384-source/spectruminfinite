@@ -1,0 +1,72 @@
+<%- include('../partials/office-head') %>
+<body>
+<%- include('../partials/office-shell') %>
+
+<header class="page-head">
+  <div><h1>Website overview</h1><p class="muted">Signed in as <%= user.name %> · <%= user.role %></p></div>
+  <a class="btn btn-line" href="/" target="_blank" rel="noopener">View site ↗</a>
+</header>
+
+<% if (uploadWarning) { %>
+  <div class="flash flash-err">
+    <b>Uploads are in a volatile folder.</b> Images uploaded now will be deleted the next time you
+    deploy. Set <code>UPLOAD_DIR</code> to a path outside the app directory — see DEPLOY-HOSTINGER.md.
+  </div>
+<% } %>
+
+<section class="kpis">
+  <% Object.entries(TYPES).forEach(function (e) { var t = e[0], meta = e[1];
+     var c = counts[t] || { published: 0, draft: 0 }; %>
+    <a class="kpi kpi-link" href="/admin/content/<%= t %>">
+      <span><%= meta.label %></span>
+      <b><%= c.published %></b>
+      <i><%= c.draft ? c.draft + ' draft' + (c.draft === 1 ? '' : 's') : 'all published' %></i>
+    </a>
+  <% }); %>
+  <a class="kpi kpi-link" href="/admin/media">
+    <span>Media</span><b><%= (mediaBytes / 1048576).toFixed(1) %></b><i>MB stored</i>
+  </a>
+  <% if (can.crm) { %>
+    <a class="kpi kpi-link" href="/crm/leads">
+      <span>New leads</span><b><%= m.leadsNew %></b><i><%= m.last7 %> in last 7 days</i>
+    </a>
+  <% } %>
+</section>
+
+<div class="cols">
+  <section class="panel">
+    <div class="panel-head"><h2>Recently edited</h2></div>
+    <table class="tbl">
+      <thead><tr><th>Page</th><th>Type</th><th>Status</th><th>Updated</th></tr></thead>
+      <tbody>
+        <% if (!recent.length) { %><tr><td colspan="4" class="empty">Nothing yet.</td></tr><% } %>
+        <% recent.forEach(function (p) { %>
+          <tr>
+            <td><a href="/admin/content/<%= p.type %>/<%= p.id %>"><b><%= p.title %></b></a><br>
+                <span class="muted sm mono"><%= TYPES[p.type].route %>/<%= p.slug %></span></td>
+            <td class="sm muted"><%= p.type %></td>
+            <td><span class="pill <%= p.status === 'published' ? 's-won' : 's-lost' %>"><%= p.status %></span></td>
+            <td class="sm muted"><%= p.updated_at %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Activity</h2></div>
+    <ul class="feed">
+      <% if (!activity.length) { %><li class="empty">Nothing yet.</li><% } %>
+      <% activity.forEach(function (a) { %>
+        <li>
+          <span class="feed-act"><%= a.action.replace(/_/g,' ') %></span>
+          <span class="feed-meta"><%= a.entity_type %><%= a.entity_id ? ' #' + a.entity_id : '' %> · <%= a.user_name || 'website' %></span>
+          <% if (a.detail) { %><span class="feed-detail"><%= a.detail %></span><% } %>
+          <time class="mono"><%= a.created_at %></time>
+        </li>
+      <% }); %>
+    </ul>
+  </section>
+</div>
+
+<%- include('../partials/office-foot') %>

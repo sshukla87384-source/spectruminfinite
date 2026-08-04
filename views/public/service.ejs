@@ -4,7 +4,7 @@
 
 <main id="main" style="--acc:<%= s.accent %>">
 
-<section class="ip-hero">
+<section class="ip-hero<%= s.heroImage ? ' has-art' : '' %>">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> <span>/</span> <a href="/services">Services</a> <span>/</span> <%= s.nav %>
@@ -17,6 +17,11 @@
       <a class="btn btn-ghost" href="#pricing">See pricing</a>
     </div>
   </div>
+  <% if (s.heroImage) { %>
+    <div class="ip-art" aria-hidden="true">
+      <img src="/uploads/<%= s.heroImage %>" alt="" loading="lazy" decoding="async">
+    </div>
+  <% } %>
 </section>
 
 <section class="section pain">
@@ -125,7 +130,7 @@
 </main>
 
 <script type="application/ld+json">
-<%- JSON.stringify({
+<%- jsonLd({
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Service', name: s.title, description: s.metaDesc,

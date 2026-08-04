@@ -10,10 +10,12 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node tests/smoke.js && node tests/html-validate.js",
+    "test": "node tests/db-portability.js && node tests/smoke.js && node tests/html-validate.js",
     "test:app": "node tests/smoke.js",
     "test:html": "node tests/html-validate.js",
-    "reset": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true});console.log('Database removed. It will be recreated and reseeded on next start.')\""
+    "test:db": "node tests/db-portability.js",
+    "verify:mysql": "node scripts/verify-mysql.js",
+    "reset": "node -e \"require('fs').rmSync('./data',{recursive:true,force:true});console.log('Local SQLite database removed. It will be recreated and reseeded on next start.')\""
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -21,6 +23,8 @@
     "cookie-parser": "^1.4.7",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
-    "express-session": "^1.19.0"
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0",
+    "mysql2": "^3.23.2"
   }
 }

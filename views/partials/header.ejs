@@ -9,10 +9,10 @@
       <span></span><span></span><span></span>
     </button>
     <ul id="navlist">
-      <% nav.forEach(function (item) { %>
-        <li class="<%= item.children ? 'has-sub' : '' %>">
-          <a href="<%= item.href %>" class="<%= path === item.href || path.startsWith(item.href + '/') ? 'here' : '' %>"><%= item.label %></a>
-          <% if (item.children) { %>
+      <% headerMenu.forEach(function (item) { %>
+        <li class="<%= item.children && item.children.length ? 'has-sub' : '' %>">
+          <a href="<%= item.href %>" class="<%= path === item.href || (item.href !== '/' && path.indexOf(item.href + '/') === 0) ? 'here' : '' %>"><%= item.label %></a>
+          <% if (item.children && item.children.length) { %>
             <div class="sub">
               <% item.children.forEach(function (c) { %>
                 <a href="<%= c.href %>"><%= c.label %></a>

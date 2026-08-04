@@ -20,7 +20,7 @@
     <div class="w-grid big rv" style="margin-top:34px">
       <% work.forEach(function (w) { %>
         <a class="w-card" href="/work/<%= w.slug %>" style="--acc:<%= w.accent %>">
-          <span class="w-thumb" aria-hidden="true"></span>
+          <% if (w.heroImage) { %><span class="w-thumb" style="background-image:url('/uploads/<%= w.heroImage %>')"></span><% } else { %><span class="w-thumb w-thumb-blank" aria-hidden="true"></span><% } %>
           <span class="w-cat"><%= w.category %> · <%= w.region %></span>
           <h3><%= w.title %></h3>
           <p><%= w.bottleneck %></p>

@@ -1,10 +1,10 @@
-# Spectrum Infinite — website + CRM
+# Spectrum Infinite — website, admin panel and CRM
 
-A complete digital marketing website with an internal CRM behind it. One codebase, no build step, no external services.
+A complete digital-marketing website with two back-office areas behind it: an **admin panel** for the website itself and a **CRM** for leads and production jobs. One codebase, no build step, no third-party services.
 
-**Stack:** Node 22 · Express · EJS · SQLite (via built-in `node:sqlite`) · plain CSS and vanilla JS.
+**Stack:** Node 22 · Express · EJS · MySQL in production, SQLite for local work · plain CSS and vanilla JS.
 
-Nothing compiles and nothing is bundled. `npm install` pulls five small packages and none of them need a C++ toolchain, which is the usual reason a Node app fails to install on a cheap host.
+Built for **Hostinger Cloud Startup** — see [DEPLOY-HOSTINGER.md](DEPLOY-HOSTINGER.md), which covers the two ways that platform can silently destroy your data and how this app avoids both.
 
 ---
 
@@ -15,163 +15,135 @@ npm install
 npm start
 ```
 
-Then open **http://localhost:3000** for the website and **http://localhost:3000/crm** for the CRM.
+| | |
+|---|---|
+| Website | http://localhost:3000 |
+| Admin panel | http://localhost:3000/admin |
+| CRM | http://localhost:3000/crm |
 
-The database is created and seeded automatically on first run. Three accounts exist:
+With no configuration it uses SQLite and seeds itself. Four accounts are created and printed to the console:
 
-| Email | Password | Role |
+| Email | Role | Reaches |
 |---|---|---|
-| `admin@spectruminfinite.com` | `ChangeMe!admin1` | admin |
-| `sales@spectruminfinite.com` | `ChangeMe!sales1` | sales |
-| `design@spectruminfinite.com` | `ChangeMe!design1` | designer |
+| `admin@spectruminfinite.com` | admin | everything |
+| `editor@spectruminfinite.com` | editor | the website; leads read-only |
+| `sales@spectruminfinite.com` | sales | leads, tickets, pipeline |
+| `design@spectruminfinite.com` | designer | job tickets |
 
-**Change all three before this is reachable from the internet.** Sign in as admin → Team → create your real accounts → deactivate these.
+Local passwords are `ChangeMe!<role>1`. **In production they are randomised per install and printed once** — a deployment cannot go live using a password published in this repository.
 
 ```bash
-npm test          # 202 functional checks + HTML validation of all 33 pages
-npm run dev       # auto-restart on file changes
-npm run reset     # wipe the database and reseed
+npm test              # 287 functional checks, SQL portability, HTML validation
+npm run verify:mysql  # prove the MySQL path against your own database
+npm run dev           # auto-restart
+npm run reset         # wipe the local SQLite database and reseed
 ```
 
 ---
 
 ## What is in it
 
-### Website — 33 pages
+### Website — 33 pages, all editable
 
-| Section | Pages |
-|---|---|
-| Home | Hero, bottleneck diagnostic, services, industries, work, testimonials, process, insights, FAQ, enquiry form |
-| Services | Index plus 9 service pages: production-ready artwork, creative design, website development, website care, Google Ads, Meta Ads, social media, SEO, Google Business Profile |
-| Industries | Index plus 6: promo distributors, custom apparel, print & packaging, e-commerce, healthcare, agencies (white label) |
-| Work | Index plus 6 case studies |
-| Insights | Index plus 5 full articles |
-| Company | About, Contact |
-| Machine-readable | `/sitemap.xml`, `/robots.txt` (which blocks `/crm`) |
+Home, 9 service pages, 6 industry pages, 6 case studies, 5 articles, about, contact, plus `sitemap.xml` and `robots.txt`. Every page carries a canonical URL, meta description, Open Graph and Twitter tags; home, service and industry pages emit `FAQPage` structured data, service pages also `Service` and `BreadcrumbList`, articles `BlogPosting`.
 
-Every service page follows the same structure — hero, the problem, scope, process, pricing, FAQ — so adding a tenth service means adding one object to `content/services.js`, not building a page.
+### Admin panel — `/admin`
 
-Each page carries a canonical URL, meta description, Open Graph and Twitter tags. Home, service and industry pages emit `FAQPage` JSON-LD; service pages also emit `Service` and `BreadcrumbList`; articles emit `BlogPosting`.
+- **Content** — create and edit all four page types with structured editors (the problem, deliverables, process, pricing, FAQ), publish/unpublish, drag to reorder. Drafts return 404 publicly and are absent from the sitemap.
+- **Media** — upload images with alt text. Real magic-byte validation, not just a trusted `Content-Type`.
+- **Settings** — business name, phone numbers, email, offices, stats, testimonials, process, homepage FAQ, enquiry-form options. All of it drives the live site immediately.
+- **SEO** — homepage meta, extra robots rules, and a check across every page flagging missing or over-long titles and descriptions.
+- **Navigation** — edit the header (including the Services dropdown) and footer menus.
+- **Team** — accounts, roles, password resets, and an audit log.
 
-### CRM
+### CRM — `/crm`
 
-- **Dashboard** — new leads, last-7-day volume, open and overdue tickets, pipeline and won value, win rate, your tickets, activity feed.
-- **Leads** — everything the website form captures, including which page it came from. Filter by status, owner or free text. Status, owner, deal value, notes.
-- **Job tickets** — the artwork/production queue. Reference number, job type, priority (including rush), owner, due date, five-stage workflow from intake to delivered. Create standalone or convert straight from a lead.
-- **Pipeline** — drag-and-drop board across new → contacted → quoted → won → lost, with per-column totals. Falls back to the lead page if JavaScript is off.
-- **Team** — create accounts, change roles, deactivate people, and an audit log of who changed what.
+Dashboard KPIs, lead inbox recording which page each enquiry came from, job tickets with reference/priority/owner/due date and a five-stage workflow, lead-to-ticket conversion, a drag-and-drop pipeline, and notes throughout.
 
 ### Roles
 
-| Area | admin | sales | designer |
-|---|---|---|---|
-| Leads | write | write | read only |
-| Job tickets | write | write | write |
-| Pipeline | yes | yes | no |
-| Deal values | visible | visible | hidden |
-| Delete leads | yes | no | no |
-| Manage team | yes | no | no |
+| Area | admin | editor | sales | designer |
+|---|---|---|---|---|
+| Website content, media, settings, SEO, navigation | write | write | — | — |
+| Leads | write | read | write | read |
+| Job tickets | write | read | write | write |
+| Pipeline | yes | — | yes | — |
+| Deal values | visible | hidden | visible | hidden |
+| Delete leads | yes | — | — | — |
+| Manage team | yes | — | — | — |
 
-Permissions live in one object (`CAN` in `routes/crm.js`) so they can be audited at a glance, and they are enforced server-side — hiding a nav link is cosmetic, the route check is what matters. The test suite asserts that a designer POSTing to an admin route gets a 403 rather than a redirect.
+Defined once in `lib/auth.js`, enforced server-side, and asserted in the tests in both directions — the suite checks that a designer POSTing to an admin route gets 403, not just that the link is hidden.
 
 ---
 
-## How the website feeds the CRM
+## Architecture notes
 
-The enquiry form appears on nearly every page and posts to `/contact`. Each submission becomes a lead with the originating page recorded, so you can see which service page produces work.
+**Content lives in the database.** `content/*.js` is the factory default used to seed a fresh install; after that the database is the source of truth and the admin panel edits it. `npm run reset` restores the original site.
 
-There is also a JSON endpoint for forms hosted elsewhere:
+**Two database drivers, one interface.** `db/index.js` exposes `all/get/run/tx`; `models/index.js` holds every SQL statement in the application. All of it is written in a subset valid on both MySQL and SQLite, and `npm run test:db` fails the build on anything engine-specific — it reads the SQL and rejects `NOW()`, `datetime('now')`, `ON DUPLICATE KEY`, `RETURNING`, `LIMIT x,y` and a dozen more, and cross-checks that both schema variants declare identical tables and columns.
 
-```
-POST /api/leads
-Content-Type: application/json
-x-csrf-token: <token from a GET of any page>
+**Why that matters:** the automated suite runs against SQLite, because no MySQL server was reachable in the environment this was built in. `scripts/verify-mysql.js` closes the gap — point it at your real database and it exercises every table, query, aggregate and transaction, then removes everything it created. Run it once after deploying. Until you do, treat MySQL as unverified.
 
-{ "name": "…", "email": "…", "message": "…", "service": "SEO", "company": "…", "phone": "…" }
-→ 201 { "ok": true, "id": 42 }
-```
-
-Useful if you keep WordPress on the front and want submissions landing here.
+**Transactions take a scoped handle:** `await db.tx(async (t) => { await t.run(...) })`. Do not reach for the outer `db` inside a transaction, and do not nest them — nesting throws a clear error rather than deadlocking.
 
 ---
 
 ## Security
 
-- Passwords hashed with bcrypt; login compares against a dummy hash when the user does not exist so response timing cannot be used to enumerate accounts.
-- Session ID regenerated on login to prevent session fixation. Cookies are `httpOnly`, `sameSite=lax`, and `secure` when `NODE_ENV=production`.
-- CSRF token required on every non-GET request, including the JSON API.
-- Every SQL statement uses bound parameters. Filter and search inputs are never concatenated — the tests fire `' OR 1=1 --` at the search box and assert it returns nothing rather than everything.
-- Status, role and priority values are validated against allow-lists, so a hand-crafted POST cannot write an arbitrary status.
-- Rate limiting on the enquiry form (8 per 10 minutes per IP) and on login (10 per 15 minutes, keyed on IP *and* submitted email, so one attacker cannot lock out a real user).
-- Honeypot field on the enquiry form.
-- CSP, `nosniff`, `X-Frame-Options`, `Referrer-Policy` set. `X-Powered-By` removed.
-- The last active admin cannot be demoted or deactivated, so you cannot lock yourself out.
-- All output escaped by default; the tests submit `<script>alert(1)</script>` as a lead name and assert it renders escaped.
+Reviewed adversarially, twice, with findings fixed and regression-tested. What is in place:
 
-**Session store.** Sessions are held in memory. That is fine for one process, but they are lost on restart and will not work across multiple instances. If you scale beyond one process, add a session store backed by SQLite or Redis — it is a five-line change in `server.js`.
+- bcrypt password hashing; login compares against a real hash when the account does not exist, so timing cannot enumerate accounts.
+- Session ID regenerated on login. Sessions are stored in the database, so they survive restarts, expire properly and would work across multiple processes — and if the store fails, the request degrades to anonymous with a branded page instead of a bare error.
+- CSRF on every state-changing route, including the multipart upload and both JSON endpoints. The token is a signed double-submit cookie rather than session state, so a crawler reading pages never causes a database write.
+- Every SQL value is a bound parameter. The tests fire `' OR 1=1 --` at the search box and assert it returns nothing.
+- Uploads: **SVG is refused** (it is an executable document and would give an editor a script-execution primitive on your own origin), magic bytes are checked so a renamed file is rejected, filenames are rebuilt from scratch, and `/uploads` is served with its own `default-src 'none'; sandbox` CSP and `nosniff`.
+- Security headers are registered *before* `express.static`, so static and uploaded files get them too. HSTS in production.
+- JSON-LD is emitted through a serialiser that escapes `< > &`, because `JSON.stringify` does not escape `</script>` and admin-editable content would otherwise break out of the block.
+- Enum values (status, role, priority) validated against allow-lists, so a hand-crafted POST cannot write an arbitrary state.
+- Rate limiting on the enquiry form and on login, keyed on IP *and* submitted email.
+- `?next=` is restricted to same-site paths; the tests throw `//evil.com`, `/\evil.com` and `javascript:` at it.
+- The last active admin cannot be demoted or deactivated.
 
----
-
-## Deploying
-
-Any host that runs Node 22.5+ will do. Set `SESSION_SECRET`, put the app behind HTTPS, and make sure `DATA_DIR` points somewhere persistent.
-
-```bash
-docker build -t spectrum-infinite .
-docker run -p 3000:3000 -v spectrum-data:/app/data \
-  -e SESSION_SECRET=$(openssl rand -hex 32) -e NODE_ENV=production \
-  spectrum-infinite
-```
-
-On hosts with ephemeral disks (Heroku, some Render tiers) an unmounted SQLite file is wiped on every deploy. Mount a volume, or move to Postgres — the query layer is small and isolated in `db.js`.
-
-`/healthz` returns JSON for uptime checks.
+**Known limits, stated plainly:** the rate limiter and the settings cache are per-process, so running more than one instance needs both moved to shared storage. `req.ip` comes from `X-Forwarded-For` with `trust proxy` enabled, which is right behind Hostinger's LiteSpeed but spoofable if the app is ever exposed directly. Absolute URLs in the sitemap are built from the `Host` header rather than a pinned origin.
 
 ---
 
 ## Editing content
 
-No CMS. Content is plain JavaScript objects, which means edits are diffable and reviewable:
+Everything is in the admin panel. The one place that intentionally exposes raw JSON is the **pricing tiers** field on service pages — pricing tables are too structured for a textarea, and invalid JSON there is discarded rather than saved, so a typo cannot wipe your prices.
+
+To change something not in the admin panel, the files are:
 
 | File | Contains |
 |---|---|
-| `content/site.js` | Brand name, phone numbers, email, offices, navigation, the four pillars, stats, testimonials, process, homepage FAQ |
-| `content/services.js` | All 9 service pages |
-| `content/industries.js` | All 6 industry pages |
-| `content/work.js` | Case studies and articles |
-
-Adding a service: append one object to `content/services.js` with the same keys as its neighbours. The route, navigation entry, sitemap entry and page all follow automatically.
+| `content/services.js` etc. | Factory-default content used only when seeding |
+| `lib/auth.js` | The role matrix |
+| `public/css/site.css` | Public site styling |
+| `public/css/crm.css` | Admin and CRM styling |
 
 ---
 
-## Content notes — read before launch
+## Content that still needs your decision
 
-Copy was written fresh for this build. Facts, prices and figures were carried over from the current site so nothing became inaccurate. Several need your confirmation:
+Copy was written fresh; facts and prices were carried over from the existing site so nothing became inaccurate. These still need you:
 
-1. **Artwork pricing was time-boxed.** The published rate card stated it applied "until the end of 2025". That date has passed, so the pricing section is labelled indicative and asks people to confirm on booking. Update the numbers or remove the note.
-
-2. **Years in business conflicts with itself.** The current site's footer says "16+ years" and "1000+ projects" while its About page says "over 10 years" and "100+ brands". This build uses 16+ and 1000+ consistently. Tell me which is right.
-
-3. **Case study outcomes are placeholders.** The existing portfolio is an unlabelled image gallery — no client names, no results, nothing to carry over. Three of the six entries have `result` fields marked as placeholders. Fill them in or delete those lines. Inventing client outcomes is worse than showing none.
-
-4. **Testimonials are paraphrased by theme.** The originals are attributed to first names and initials with no verifiable source. These are rewritten as anonymous by client type, which is more defensible. If you have permission to use real names, use them.
-
-5. **Statistics in the website-development copy** (three-second abandonment, ~70% cart abandonment, 60%+ mobile traffic) come from the existing site and are widely cited industry figures, but no source was given. Either cite one or soften the wording.
-
-6. **Regions.** Set to US, UAE and India, matching the current site. Earlier page drafts also claimed EU — still unresolved.
-
-7. **The `/work` gallery uses gradient placeholders.** Drop real images in `public/img/` and set the `.w-thumb` background.
+1. **Artwork pricing was time-boxed.** The published rate card said it applied "until the end of 2025". That has passed, so the section is labelled indicative. Update the numbers or drop the note.
+2. **Years in business contradicts itself** on the current site: the footer says 16+ years / 1000+ projects, the About page says over 10 years / 100+ brands. Settings uses 16+ and 1000+ everywhere. Tell me which is right, or change it in **Admin → Settings**.
+3. **Three case-study outcomes are placeholders.** The existing portfolio is an unlabelled gallery with no client names or results, so there was nothing to carry over. Fill them in or delete those lines — inventing client outcomes is worse than showing none.
+4. **Testimonials are paraphrased by theme** and attributed anonymously by client type, which is more defensible than the original first-name attributions. Use real names only with written permission.
+5. **The industry statistics** in the website-development copy (three-second abandonment, ~70% cart abandonment, 60%+ mobile) come from your current site and are widely cited, but no source was given. Cite one or soften the wording.
+6. **Case-study images** are gradient placeholders. Upload real work in **Admin → Media** and set it as the hero image on each case study.
 
 ---
 
 ## Testing
 
-`npm test` runs 202 assertions plus HTML validation.
+`npm test` runs three suites, all exiting non-zero on failure so they can gate a deploy.
 
-Functional (`tests/smoke.js`): every public route returns 200 and a complete document; JSON-LD parses; sitemap matches the route list and excludes the CRM; the contact form creates a real lead and validation, honeypot and CSRF all reject correctly; anonymous CRM access redirects; wrong passwords 401; each role is checked positively (what it can do) and negatively (what it must not); invalid enum values are ignored rather than written; injection-style search returns nothing; XSS payloads render escaped; logging out kills one session and leaves others alone; rate limiting engages.
+**`tests/db-portability.js`** — reads the SQL and rejects anything engine-specific; compares both schema variants table by table and column by column.
 
-Structural (`tests/html-validate.js`): renders all 33 pages and checks tag balance, unique `id`s, in-page anchors resolving, internal links pointing at real routes, exactly one `<h1>`, `alt` on every image, a label for every form control, `lang` and viewport, and no unrendered template markers or stray `undefined` in the output.
+**`tests/smoke.js`** — 287 assertions: every public route; content genuinely coming from the database; JSON-LD parsing; sitemap matching the published set and excluding both back-office areas; form intake, validation, honeypot, CSRF and rate limiting; the full role matrix positively and negatively; admin edits going live; drafts staying private; slug collisions; invalid pricing JSON being discarded; settings and menu changes reaching the site; upload validation including SVG and fake-PNG rejection; hero images rendering; injection and XSS payloads being escaped; the last admin being protected; session isolation; the site surviving a broken sessions table; transactions committing, rolling back, running concurrently and refusing to nest.
 
-Both exit non-zero on failure, so they can gate a deploy.
+**`tests/html-validate.js`** — renders all 33 pages and checks tag balance, unique ids, in-page anchors, internal links resolving to real routes, exactly one `<h1>`, `alt` on every image, a label for every form control, `lang` and viewport, and no unrendered template markers.
 
-Not covered: real browser rendering. The HTML and behaviour are verified programmatically, but nobody has looked at this on an actual iPhone. Do that before launch.
+**Not covered:** real browser rendering. Nobody has looked at this on an actual phone. Do that before launch.
